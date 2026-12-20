@@ -1,3 +1,20 @@
+---
+import { SITE } from "../config/site";
+
+const links = [
+  { href: "/katalog/aparati/", label: "Aparati za vodu" },
+  { href: "/usluge/dostava-vode-zrenjanin/", label: "Dostava vode" },
+  { href: "/katalog/vode/", label: "Voda za aparate" },
+  { href: "/usluge/servis-aparata-za-vodu/", label: "Servis aparata" },
+  { href: "/veleprodaja-aparata-za-vodu/", label: "Veleprodaja" },
+  { href: "/usluge/sanitacija-aparata-za-vodu/", label: "Sanitacija aparata" },
+  { href: "/o-nama/", label: "O nama" },
+  { href: "/usluge/otkup-aparata-za-vodu/", label: "Otkup aparata" },
+  { href: "/kontakt/", label: "Kontakt" },
+  { href: "/usluge/", label: "Sve usluge" },
+];
+---
+
 <footer class="bg-secondary text-bg relative overflow-hidden px-4 pb-14 md:pb-[4rem]">
   <div class="max-w-7xl mx-auto px-4 items-center flex md:flex-row flex-col gap-x-12 justify-between">
     <div class="flex flex-col items-center gap-y-3">
@@ -56,25 +73,20 @@
         ></path>
       </svg>
       <div class="flex items-center gap-x-4">
-        <a class="h-6 w-6 block" href="https://www.facebook.com/people/Aqua-Aria-Zrenjanin/61561192065309/" target="_blank">
-          <img src="/instagram-icon.svg" width="24" height="24" alt="instagram logo" />
-        </a>
-
-        <a class="h-6 w-6 block" href="/">
-          <img src="/facebook-icon.svg" width="24" height="24" alt="facebook logo" />
+        <a class="h-6 w-6 block" href={SITE.facebook} target="_blank" rel="noopener">
+          <img src="/facebook-icon.svg" width="24" height="24" alt="Aqua Aria na Facebook-u" />
         </a>
       </div>
     </div>
-    <div class="flex items-center gap-x-4 md:gap-x-8 md:flex-row flex-row text-xs gap-y-2 my-6 md:my-0 text-white/80 md:text-sm">
-      <a href="/o-nama/" class="hover:underline">O nama</a>
-      <a href="/katalog/" class="hover:underline">Katalog</a>
-      <a href="/usluge/" class="hover:underline">Usluge</a>
-      <a href="/kontakt/" class="hover:underline">Kontakt</a>
-    </div>
+    <nav aria-label="Podnožje" class="my-6 text-xs text-white/80 md:my-0 md:text-sm">
+      <ul class="grid grid-cols-2 gap-x-10 gap-y-2">
+        {links.map(({ href, label }) => <li><a href={href} class="hover:underline">{label}</a></li>)}
+      </ul>
+    </nav>
     <div class="space-y-2 text-xs text-center md:text-left md:text-sm">
-      <p class="text-white">Sarajevska 15, Zrenjanin</p>
-      <p class="text-white">+381 60 55 10 377</p>
-      <p class="text-white">+381 61 30 14 647</p>
+      <p class="text-white">{SITE.address.street}, {SITE.address.city}</p>
+      {SITE.phones.map((phone) => <p><a class="text-white hover:underline" href={phone.href}>{phone.label}</a></p>)}
+      {SITE.hours.map(({ label, value }) => <p class="text-white/80">{label}: {value}</p>)}
     </div>
   </div>
   <div class="max-w-7xl mx-auto">

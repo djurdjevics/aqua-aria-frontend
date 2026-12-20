@@ -11,7 +11,7 @@ import TestimonialsSection from "@components/pages/root/testimonials/Testimonial
 import WaveIntersection from "@components/pages/root/intersection/WaveIntersection.astro";
 ---
 
-<RootLayout title="Aqua Aria | O nama" metaDescription="Aqua Aria je firma iz Zrenjanina specijalizovana za prodaju, distribuciju i dostavu vode, uz pouzdan servis aparata i fokus na kvalitet usluge.">
+<RootLayout title="O nama – 11 godina iskustva sa aparatima za vodu | Aqua Aria" metaDescription="Aqua Aria je firma iz Zrenjanina sa 11 godina iskustva: dostava vode, prodaja aparata za vodu, servis i sanitacija. Upoznajte nas.">
   <Container className="py-4 md:pt-9 md:pb-12">
     <h1 id="split-header-types" class="text-4xl leading-[120%] block font-display md:leading-none space-y-2 sm:text-5xl md:text-6xl lg:text-7xl">
       Naša misija je da <span>vam pružimo</span>
@@ -21,24 +21,24 @@ import WaveIntersection from "@components/pages/root/intersection/WaveIntersecti
       Pristup kvalitetnoj vodi za piće potrebno je da ima svaki dom i poslovni prostor. Na nama je da to i obezbedimo svojim klijentima.
     </p>
     <div class="w-full relative h-full rounded-sm overflow-hidden">
-      <Image src={aboutImage1} alt="Landscape of a mountain river" width={2000} height={2000} class="w-full" />
+      <Image src={aboutImage1} alt="Planinska reka okružena šumom" width={1600} widths={[480, 960, 1600]} sizes="(min-width: 1280px) 1248px, 100vw" loading="eager" class="w-full" />
       <div
         class="grid grid-cols-2 gap-y-2 p-2 justify-items-center items-center top-0 bottom-0 left-0 right-0 bg-white/70 absolute md:absolute md:grid-cols-1 md:bg-white md:w-[180px] md:top-0 md:bottom-0 md:h-full md:pb-0 md:mt-0 md:right-[20%] md:left-auto md:gap-y-0 lg:w-[270px]"
       >
         <div class="flex flex-col items-start md:items-center md:self-center">
-          <span class="text-4xl font-display sm:text-5xl lg:text-7xl">100+</span>
+          <span class="text-4xl font-display sm:text-5xl lg:text-7xl">500+</span>
           <p class="text-xs font-medium md:text-center lg:text-xl text-secondary/80">Prodatih <br class="md:hidden" /> aparata</p>
         </div>
         <div class="flex flex-col items-start md:items-center md:self-center">
-          <span class="text-4xl font-display sm:text-5xl lg:text-7xl">300+</span>
+          <span class="text-4xl font-display sm:text-5xl lg:text-7xl">400+</span>
           <p class="text-xs font-medium md:text-center lg:text-xl text-secondary/80">Uspešnih <br class="md:hidden" /> servisa</p>
         </div>
         <div class="flex flex-col items-start md:items-center md:self-center">
-          <span class="text-4xl font-display sm:text-5xl lg:text-7xl">9</span>
+          <span class="text-4xl font-display sm:text-5xl lg:text-7xl">11</span>
           <p class="text-xs font-medium md:text-center lg:text-xl text-secondary/80">Godina <br class="md:hidden" /> iskustva</p>
         </div>
         <div class="flex flex-col items-start md:items-center md:self-center">
-          <span class="text-4xl font-display sm:text-5xl lg:text-7xl">75+</span>
+          <span class="text-4xl font-display sm:text-5xl lg:text-7xl">100+</span>
           <p class="text-xs font-medium md:text-center lg:text-xl text-secondary/80">Zadovoljnih <br class="md:hidden" /> klijenata</p>
         </div>
       </div>
@@ -48,14 +48,14 @@ import WaveIntersection from "@components/pages/root/intersection/WaveIntersecti
     <Container className="space-y-2 md:grid md:grid-cols-2 md:items-center md:gap-x-4">
       <div class="md:flex md:flex-col md:justify-between md:h-full lg:block lg:h-auto">
         <div class="">
-          <h3 class="font-display text-white mb-3 text-5xl uppercase lg:text-7xl">Ko smo mi?</h3>
+          <h2 class="font-display text-white mb-3 text-5xl uppercase lg:text-7xl">Ko smo mi?</h2>
           <p class="text-white/80 mb-3 text-sm lg:text-base lg:max-w-[450px]">
             Aqua Aria je specijalizovani servis za kompresorske i termoelektrične aparate za vodu iz Zrenjanina, sa dugogodišnjim iskustvom u održavanju i
             popravci. Pored profesionalnog servisiranja, nudimo i prodaju novih i polovnih aparata, kao i savetovanje pri odabiru idealnog rešenja za vaše
             potrebe.
           </p>
           <div class="mb-3 overflow-hidden rounded-sm md:hidden">
-            <Image src={aboutImage2} alt={"Hands holding glass of water"} class={"rounded-2xl"} width={800} height={800} />
+            <Image src={aboutImage2} alt={"Čaša sveže vode"} class={"rounded-2xl"} width={800} height={800} />
           </div>
           <p class="text-white/80 text-sm lg:text-base lg:max-w-[450px]">
             Sa fokusom na pouzdanost, održivost i vrhunski kvalitet, naša vizija je da postanemo sinonim za sigurnu i praktičnu distribuciju vode i aparata.
@@ -63,7 +63,7 @@ import WaveIntersection from "@components/pages/root/intersection/WaveIntersecti
         </div>
       </div>
       <div class="hidden relative h-full w-full overflow-hidden rounded-sm md:block md:max-h-[400px] lg:max-h-[600px]">
-        <Image alt="Hands holding glass of water" width={1200} height={800} src={aboutImage2} class="h-full w-full object-cover" />
+        <Image alt="Čaša sveže vode" width={1200} height={800} src={aboutImage2} class="h-full w-full object-cover" />
         <div class="absolute inset-0 bg-gradient-to-tr from-white/80 to-transparent"></div>
       </div>
     </Container>

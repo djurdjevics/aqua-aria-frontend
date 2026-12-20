@@ -1,61 +1,27 @@
 ---
 import ServiceCard from "./ServiceCard.astro";
 import ButtonLinkPrimary from "@components/ButtonLinkPrimary.astro";
+import { getServiceCards } from "../../../../utils/services";
 
-export const services = [
-  {
-    id: "01",
-    title: "Servis aparata",
-    href: "/usluge/#servis",
-    description: "Naš tim pruža usluge popravke aparata, osiguravajući da vaša voda ostane higijenski ispravna i sveža.",
-  },
-  {
-    id: "02",
-    title: "Sanitacija aparata",
-    href: "/usluge/#sanacija",
-    description:
-      "Sanitacija aparata podrazumeva detaljno čišćenje, dezinfekciju i obnovu kako bi uređaj ponovo bio potpuno funkcionalan i siguran za upotrebu.",
-  },
-  {
-    id: "03",
-    title: "Otkup aparata",
-    href: "/usluge/#otkup",
-    description: "Ukoliko posedujete aparat za vodu koji vam više nije potreban, nudimo mogućnost otkupa po fer i konkurentnim uslovima.",
-  },
-  {
-    id: "04",
-    title: "Prodaja aparata",
-    href: "/usluge/#prodaja-a",
-    description:
-      "Nudimo širok izbor aparata za vodu koji odgovaraju različitim potrebama – bilo da vam je potreban uređaj za kancelariju, ugostiteljski objekat ili vaš dom.",
-  },
-  {
-    id: "05",
-    title: "Distribucija vode",
-    href: "/usluge/#distribucija",
-    description: "Naša usluga distribucije vode omogućava vam jednostavan i pouzdan način da obezbedite kvalitetnu vodu za vaš dom ili poslovni prostor.",
-  },
-  {
-    id: "06",
-    title: "Dostava vode",
-    href: "/usluge/#prodaja",
-    description: "Naša firma uz prodaju nudi usluge isporuke vode direktno na vašu adresu brzo i fleksibilno.",
-  },
-];
+const services = await getServiceCards();
 ---
 
 <section class="py-14">
   <div class="max-w-7xl mx-auto px-4 space-y-4">
     <div class="flex items-center justify-between">
       <div class="space-y-4">
-        <h3 class="text-4xl md:text-5xl lg:text-6xl font-display uppercase">Naše usluge</h3>
-        <p class="text-sm md:text-base text-secondary/80">Nudimo razne ulsluge kako bi Vam omogućili prijatno iskustvo kada je u pitanju Vaša hidratacija.</p>
+        <h2 class="text-4xl md:text-5xl lg:text-6xl font-display uppercase">Naše usluge</h2>
+        <p class="text-sm md:text-base text-secondary/80">Sve za vodu na jednom mestu: od dostave balona do prodaje, servisa i otkupa aparata.</p>
         <ButtonLinkPrimary label="Kontakt" href="/kontakt/" classNames="lg:hidden inline-flex w-auto" />
       </div>
       <ButtonLinkPrimary label="Kontakt" href="/kontakt/" classNames="hidden lg:inline-flex" />
     </div>
     <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 md:mt-12">
-      {services.map((s) => <ServiceCard service={s} />)}
+      {
+        services.map(({ name, short, href }, index) => (
+          <ServiceCard service={{ id: String(index + 1).padStart(2, "0"), title: name, description: short, href }} />
+        ))
+      }
     </div>
   </div>
 </section>

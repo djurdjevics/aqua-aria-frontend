@@ -12,5 +12,5 @@ const otherDispensers = await getCollection("dispensers", ({ data }) => data.slu
 ---
 
 <div class="mt-9 gap-y-4 grid grid-cols-1 md:grid-cols-2 gap-x-6">
-  {otherDispensers.map((dispenser) => <DispenserCard dispenser={dispenser} />)}
+  {otherDispensers.map((dispenser) => <DispenserCard dispenser={dispenser} heading="h3" />)}
 </div>

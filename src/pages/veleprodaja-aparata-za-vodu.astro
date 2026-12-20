@@ -1,0 +1,8 @@
+---
+import { getCollection } from "astro:content";
+import ServiceDetail from "@components/pages/services/ServiceDetail.astro";
+
+const [service] = await getCollection("services", ({ data }) => data.slug === "veleprodaja-aparata-za-vodu");
+---
+
+<ServiceDetail service={service} />

@@ -1,8 +1,10 @@
 @import "tailwindcss";
+@import "@fontsource-variable/inter/wght.css";
+@import "@fontsource-variable/reem-kufi/wght.css";
 
 @theme {
-  --font-display: "Reem Kufi", "sans-serif";
-  --font-sans: "Inter", "sans-serif";
+  --font-display: "Reem Kufi Variable", sans-serif;
+  --font-sans: "Inter Variable", sans-serif;
 
   --color-primary: #6aa8d4;
   --color-secondary: #1a262f;

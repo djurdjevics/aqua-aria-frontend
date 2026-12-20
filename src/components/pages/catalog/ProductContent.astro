@@ -11,7 +11,7 @@ const { data } = Astro.props;
 ---
 
 <div>
-  <ProductEyebrow type={data.data.type} />
+  <ProductEyebrow type={data.data.type} placement={data.data.placement} />
   <h1 class="font-display leading-[120%] text-secondary text-5xl mt-2 lg:text-7xl">{data.data.name}</h1>
   <span class="text-secondary text-xl lg:text-[28px]">{data.data.price.toLocaleString("de-DE")} rsd.</span>
   <div class="flex items-center gap-x-2 pt-3">
@@ -22,7 +22,7 @@ const { data } = Astro.props;
     </div>
   </div>
   <div class="mt-4">
-    <p class="text-lg leading-[120%] mb-1 lg:text-xl">Ostale specifikacije:</p>
+    <h2 class="text-lg leading-[120%] mb-1 lg:text-xl">Ostale specifikacije</h2>
     {
       data.data.otherSpecs.map((spec) => (
         <Fragment>
@@ -35,26 +35,11 @@ const { data } = Astro.props;
       ))
     }
   </div>
-  <div class="w-full flex justify-end mt-4">
-    <button id="view-more-btn" class="underline underline-offset-4">Vidi više</button>
+  <div class="mt-8 space-y-3 text-secondary/80">
+    <h2 class="text-lg leading-[120%] text-secondary lg:text-xl">O aparatu</h2>
+    {data.data.description.map((paragraph) => <p>{paragraph}</p>)}
+    <p>
+      Aparat šaljemo širom Srbije. Za veće količine pogledajte <a class="underline underline-offset-4" href="/veleprodaja-aparata-za-vodu/">veleprodaju</a>.
+    </p>
   </div>
-  <p id="description-text" class="hidden text-secondary/80 mt-2">
-    {data.data.description}
-  </p>
 </div>
-
-<script>
-  const viewMoreBtn = document.getElementById("view-more-btn")!;
-
-  const descriptionText = document.getElementById("description-text")!;
-
-  viewMoreBtn.addEventListener("click", (e) => {
-    descriptionText.classList.toggle("hidden");
-
-    if (descriptionText.classList.contains("hidden")) {
-      viewMoreBtn.innerText = "Vidi više";
-    } else {
-      viewMoreBtn.innerText = "Vidi manje";
-    }
-  });
-</script>

@@ -1,6 +1,11 @@
 ---
 import type { CollectionEntry } from "astro:content";
 import { getCollection } from "astro:content";
+import { getImage } from "astro:assets";
+import Breadcrumbs from "@components/Breadcrumbs.astro";
+import JsonLd from "@components/seo/JsonLd.astro";
+import { productSchema } from "@components/seo/schema";
+import { dispenserUrl } from "../../../config/site";
 import Container from "@components/Container.astro";
 import RootLayout from "@layouts/RootLayout.astro";
 import ProductImages from "@components/pages/catalog/ProductImages.astro";
@@ -21,30 +26,43 @@ interface Props {
 }
 
 const { dispenser } = Astro.props;
+const href = dispenserUrl(dispenser.data.slug);
+const images = await Promise.all(dispenser.data.images.map(async (src) => (await getImage({ src, width: 1200, format: "jpg" })).src));
 ---
 
-<RootLayout title={`Aqua Aria | ${dispenser.data.name}`} metaDescription={dispenser.data.metaDescription} ogType="product">
+<RootLayout title={dispenser.data.metaTitle} metaDescription={dispenser.data.metaDescription} ogType="product" image={images[0]}>
+  <JsonLd
+    slot="head"
+    graph={[
+      productSchema({
+        name: `${dispenser.data.name} aparat za vodu`,
+        description: dispenser.data.description[0],
+        href,
+        images,
+        price: dispenser.data.price,
+        color: dispenser.data.availableColors[0] === "white" ? "Bela" : "Srebrna",
+      }),
+    ]}
+  />
   <div class="relative pb-14 lg:pb-24">
     <Container className="py-14 md:py-12">
-      <nav aria-label="Putanja" class="flex items-center gap-x-4 text-xs flex-wrap">
-        <a class="uppercase" href="/">Početna</a>
-        <span>/</span>
-        <a class="uppercase" href="/katalog/">Katalog</a>
-        <span>/</span>
-        <a class="uppercase" href="/katalog/aparati/">Aparati</a>
-        <span>/</span>
-        <span class="uppercase font-bold" aria-current="page">{dispenser.data.name}</span>
-      </nav>
+      <Breadcrumbs
+        items={[
+          { label: "Katalog", href: "/katalog/" },
+          { label: "Aparati", href: "/katalog/aparati/" },
+          { label: dispenser.data.name, href },
+        ]}
+      />
     </Container>
     <div class="md:grid md:grid-cols-2 md:relative md:h-full md:max-w-7xl mx-auto">
-      <ProductImages images={dispenser.data.images} />
-      <ProductImagesDesktop images={dispenser.data.images} />
+      <ProductImages images={dispenser.data.images} name={dispenser.data.name} />
+      <ProductImagesDesktop images={dispenser.data.images} name={dispenser.data.name} />
       <div class="md:sticky md:top-4 md:h-max md:overflow-hidden">
         <Container className="pt-13 pb-9 md:pt-0 md:h-full lg:pl-9">
           <ProductContent data={dispenser} />
         </Container>
         <div class="inline-flex justify-center w-full px-4 pb-14 md:justify-start md:pl-4 lg:pl-9">
-          <ButtonLinkPrimary href="/kontakt/" label="Kontakt" />
+          <ButtonLinkPrimary href="/kontakt/?tema=Kupovina%20aparata" label="Poručite aparat" />
         </div>
       </div>
     </div>

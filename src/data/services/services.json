@@ -1,0 +1,320 @@
+[
+  {
+    "slug": "dostava-vode-zrenjanin",
+    "order": 1,
+    "anchor": "prodaja",
+    "name": "Dostava vode",
+    "heading": "Dostava vode u balonima – Zrenjanin i okolina",
+    "metaTitle": "Dostava vode Zrenjanin – baloni od 18.9L | Aqua Aria",
+    "metaDescription": "Dostava i distribucija vode u balonima od 18.9L u Zrenjaninu svakog dana, na kućnu ili poslovnu adresu. U okolnim mestima po dogovoru.",
+    "short": "Vodu u balonima od 18.9L donosimo na vašu adresu u Zrenjaninu svakog dana, a u okolnim mestima po dogovoru.",
+    "image": "../../assets/images/prodaja-vode.jpg",
+    "imageAlt": "Baloni sa vodom dostavljeni ispred ulaznih vrata kuće",
+    "intro": [
+      "Aqua Aria prodaje i dostavlja vodu u balonima od 18.9 litara domaćinstvima, kancelarijama i lokalima u Zrenjaninu i okolini. Vi poručite, a mi balone donosimo na vašu adresu, pa nema nošenja teške ambalaže iz prodavnice.",
+      "U ponudi su dve prirodne vode: Golijska Ledena i Kremanska voda. Obe odgovaraju aparatima za vodu koji koriste balon od 18.9 litara."
+    ],
+    "includedTitle": "Šta dobijate",
+    "included": [
+      "Dostavu u Zrenjaninu svakog dana",
+      "Dostavu u okolnim mestima po dogovoru",
+      "Izbor između dve vode u balonu od 18.9L",
+      "Isporuku na kućnu ili poslovnu adresu",
+      "Aparat za vodu, servis i sanitaciju na istom mestu, ako vam zatrebaju"
+    ],
+    "steps": [
+      {
+        "title": "Pozovite ili pošaljite poruku",
+        "text": "Recite nam adresu, koju vodu želite i koliko balona vam treba."
+      },
+      {
+        "title": "Dogovorimo termin",
+        "text": "U Zrenjaninu dostavljamo svakog dana, a za okolna mesta dogovaramo dan."
+      },
+      {
+        "title": "Donosimo vodu",
+        "text": "Baloni stižu na vašu adresu, spremni za aparat."
+      }
+    ],
+    "faqs": [
+      {
+        "question": "Da li dostavljate vodu svakog dana?",
+        "answer": "Da, u Zrenjaninu dostavljamo svakog dana. Za mesta u okolini dan dostave dogovaramo telefonom."
+      },
+      {
+        "question": "Koje vode mogu da poručim?",
+        "answer": "Golijsku Ledenu i Kremansku vodu, obe u balonu od 18.9 litara."
+      },
+      {
+        "question": "Da li mi je potreban aparat za vodu?",
+        "answer": "Aparat je najpraktičniji način da koristite balon od 18.9 litara, jer vodu i hladi i greje. Ako ga nemate, možete ga kupiti kod nas."
+      },
+      {
+        "question": "Koliko košta dostava vode?",
+        "answer": "Pozovite nas ili pošaljite poruku sa adresom i brojem balona, i poslaćemo vam ponudu."
+      }
+    ],
+    "related": [
+      {
+        "label": "Voda za aparate: naša ponuda",
+        "href": "/katalog/vode/"
+      },
+      {
+        "label": "Aparati za vodu",
+        "href": "/katalog/aparati/"
+      }
+    ]
+  },
+  {
+    "slug": "servis-aparata-za-vodu",
+    "order": 2,
+    "anchor": "servis",
+    "name": "Servis aparata",
+    "heading": "Servis aparata za vodu u Zrenjaninu",
+    "metaTitle": "Servis aparata za vodu Zrenjanin | Aqua Aria",
+    "metaDescription": "Servis i popravka kompresorskih i termoelektričnih aparata za vodu u Zrenjaninu i okolini. Dolazimo na adresu ili donesite aparat kod nas.",
+    "short": "Popravljamo i održavamo kompresorske i termoelektrične aparate za vodu, na vašoj adresi ili kod nas.",
+    "image": "../../assets/images/servis-aparata.jpg",
+    "imageAlt": "Serviser pregleda slavine na aparatu za vodu",
+    "intro": [
+      "Aparat ne hladi, ne greje ili curi? Aqua Aria servisira kompresorske i termoelektrične aparate za vodu u Zrenjaninu i okolini: otklanjamo kvarove, menjamo delove i radimo preventivno održavanje.",
+      "Možemo doći na vašu adresu ili nam možete doneti aparat, kako vam više odgovara."
+    ],
+    "includedTitle": "Šta obuhvata servis",
+    "included": [
+      "Pregled aparata i utvrđivanje kvara",
+      "Otklanjanje problema sa hlađenjem i grejanjem",
+      "Zamenu neispravnih delova",
+      "Rešavanje curenja i problema sa slavinama",
+      "Preventivno održavanje"
+    ],
+    "steps": [
+      {
+        "title": "Opišite problem",
+        "text": "Javite nam šta se dešava sa aparatom i da li je stoni ili samostojeći."
+      },
+      {
+        "title": "Izaberite gde se radi servis",
+        "text": "Dolazimo kod vas ili donosite aparat kod nas, uz prethodni dogovor."
+      },
+      {
+        "title": "Popravljamo aparat",
+        "text": "Nakon pregleda dogovaramo popravku i vraćamo aparat u rad."
+      }
+    ],
+    "faqs": [
+      {
+        "question": "Da li dolazite na adresu?",
+        "answer": "Da. Možemo doći kod vas ili možete doneti aparat kod nas, obe opcije su dostupne."
+      },
+      {
+        "question": "Koje vrste aparata servisirate?",
+        "answer": "Kompresorske i termoelektrične aparate za vodu, i stone i samostojeće."
+      },
+      {
+        "question": "Aparat slabo hladi vodu. Da li je pokvaren?",
+        "answer": "Ne mora da znači. Proverite da li je aparat uključen, da li je odmaknut od zida i izvora toplote i da li je prošlo dovoljno vremena od zamene balona. Ako problem ostane, pozovite nas."
+      },
+      {
+        "question": "Šta ako se popravka ne isplati?",
+        "answer": "Možemo da otkupimo vaš stari aparat ako je u dobrom fizičkom stanju, čak i kada ne radi, i da vam ponudimo nov."
+      }
+    ],
+    "related": [
+      {
+        "label": "Sanitacija aparata",
+        "href": "/usluge/sanitacija-aparata-za-vodu/"
+      },
+      {
+        "label": "Otkup aparata",
+        "href": "/usluge/otkup-aparata-za-vodu/"
+      }
+    ]
+  },
+  {
+    "slug": "sanitacija-aparata-za-vodu",
+    "order": 3,
+    "anchor": "sanacija",
+    "name": "Sanitacija aparata",
+    "heading": "Sanitacija i čišćenje aparata za vodu",
+    "metaTitle": "Sanitacija i čišćenje aparata za vodu, Zrenjanin | Aqua Aria",
+    "metaDescription": "Detaljno čišćenje i dezinfekcija aparata za vodu u Zrenjaninu i okolini. Preporuka je na svakih 6 do 12 meseci. Zakažite sanitaciju.",
+    "short": "Detaljno čišćenje i dezinfekcija aparata, uz uklanjanje nečistoća i kamenca. Preporučujemo je na svakih 6 do 12 meseci.",
+    "image": "../../assets/images/sanacija-aparata.jpg",
+    "imageAlt": "Serviser radi na održavanju aparata za vodu sa balonom",
+    "intro": [
+      "Voda svakodnevno prolazi kroz rezervoare i slavine aparata, gde se vremenom talože kamenac i nečistoće. Sanitacija je detaljno čišćenje i dezinfekcija tih delova, kako bi voda iz aparata ostala sveža i prijatnog ukusa.",
+      "Preporučujemo je na svakih 6 do 12 meseci, u zavisnosti od vode koju koristite."
+    ],
+    "includedTitle": "Šta obuhvata sanitacija",
+    "included": [
+      "Čišćenje delova kroz koje prolazi voda",
+      "Uklanjanje kamenca i nataloženih nečistoća",
+      "Dezinfekciju aparata",
+      "Čišćenje slavina i ležišta balona",
+      "Proveru rada aparata"
+    ],
+    "steps": [
+      {
+        "title": "Zakažite termin",
+        "text": "Javite nam koliko aparata imate i kada su poslednji put čišćeni."
+      },
+      {
+        "title": "Izaberite mesto",
+        "text": "Dolazimo na vašu adresu ili donosite aparat kod nas."
+      },
+      {
+        "title": "Čistimo i dezinfikujemo",
+        "text": "Aparat vam vraćamo čist i spreman za novi balon."
+      }
+    ],
+    "faqs": [
+      {
+        "question": "Koliko često treba raditi sanitaciju?",
+        "answer": "Na svakih 6 do 12 meseci. Tačan razmak zavisi od vode koju koristite."
+      },
+      {
+        "question": "Po čemu ću znati da je aparatu potrebno čišćenje?",
+        "answer": "Najčešći znaci su promena ukusa ili mirisa vode, vidljiv kamenac i slabiji protok na slavini. Sanitaciju vredi uraditi i kada aparat dugo nije korišćen."
+      },
+      {
+        "question": "Koja je razlika između servisa i sanitacije?",
+        "answer": "Servis otklanja kvar, a sanitacija je redovno čišćenje i dezinfekcija aparata koji radi."
+      }
+    ],
+    "related": [
+      {
+        "label": "Servis aparata",
+        "href": "/usluge/servis-aparata-za-vodu/"
+      },
+      {
+        "label": "Dostava vode",
+        "href": "/usluge/dostava-vode-zrenjanin/"
+      }
+    ]
+  },
+  {
+    "slug": "otkup-aparata-za-vodu",
+    "order": 5,
+    "anchor": "otkup",
+    "name": "Otkup aparata",
+    "heading": "Otkup polovnih aparata za vodu",
+    "metaTitle": "Otkup polovnih aparata za vodu, Zrenjanin | Aqua Aria",
+    "metaDescription": "Otkupljujemo polovne aparate za vodu u dobrom fizičkom stanju, ispravne i neispravne. Pošaljite opis aparata i dobijte ponudu.",
+    "short": "Otkupljujemo polovne aparate za vodu u dobrom fizičkom stanju, bez obzira na to da li rade.",
+    "image": "../../assets/images/otkup-aparata.jpg",
+    "imageAlt": "Stoni aparat za vodu sa balonom u kancelariji",
+    "intro": [
+      "Imate aparat za vodu koji više ne koristite? Aqua Aria otkupljuje polovne aparate u dobrom fizičkom stanju. Aparat ne mora da radi, bitno je da je očuvan.",
+      "Pošaljite nam osnovne podatke, mi procenimo aparat i dajemo vam ponudu."
+    ],
+    "includedTitle": "Šta otkupljujemo",
+    "included": [
+      "Stone i samostojeće aparate za vodu",
+      "Kompresorske i termoelektrične modele",
+      "Ispravne aparate",
+      "Neispravne aparate koji su fizički očuvani"
+    ],
+    "steps": [
+      {
+        "title": "Pošaljite podatke",
+        "text": "Opišite aparat, njegovo stanje i da li radi."
+      },
+      {
+        "title": "Dobijate ponudu",
+        "text": "Procenjujemo aparat i predlažemo cenu."
+      },
+      {
+        "title": "Dogovaramo preuzimanje",
+        "text": "Ako vam ponuda odgovara, dogovaramo kako preuzimamo aparat."
+      }
+    ],
+    "faqs": [
+      {
+        "question": "Da li otkupljujete aparate koji ne rade?",
+        "answer": "Da, ako su u dobrom fizičkom stanju."
+      },
+      {
+        "question": "Kako se određuje cena?",
+        "answer": "Cena zavisi od vrste, očuvanosti i ispravnosti aparata. Ponudu dajemo nakon procene."
+      },
+      {
+        "question": "Mogu li istovremeno da kupim nov aparat?",
+        "answer": "Naravno. U ponudi imamo stoni i samostojeće modele sa garancijom od 24 meseca."
+      }
+    ],
+    "related": [
+      {
+        "label": "Novi aparati za vodu",
+        "href": "/katalog/aparati/"
+      },
+      {
+        "label": "Servis aparata",
+        "href": "/usluge/servis-aparata-za-vodu/"
+      }
+    ]
+  },
+  {
+    "slug": "veleprodaja-aparata-za-vodu",
+    "path": "/veleprodaja-aparata-za-vodu/",
+    "order": 6,
+    "anchor": "veleprodaja",
+    "name": "Veleprodaja aparata",
+    "heading": "Veleprodaja aparata za vodu",
+    "metaTitle": "Veleprodaja aparata za vodu – Srbija | Aqua Aria",
+    "metaDescription": "Veleprodaja stonih i samostojećih aparata za vodu za firme, distributere i preprodavce širom Srbije. Pošaljite upit sa količinom i dobijte ponudu.",
+    "short": "Veleprodajni dogovor za firme koje dalje prodaju aparate ili kupuju veće količine, uz slanje širom Srbije.",
+    "image": "../dispensers/glacier_silver_side_shadow.jpg",
+    "imageAlt": "Samostojeći aparat za vodu Glacier Silver sa balonom",
+    "imageContain": true,
+    "intro": [
+      "Aqua Aria nudi posebne uslove firmama koje žele da dalje prodaju naše aparate za vodu ili da kupe veću količinu za svoje poslovne prostore. Šaljemo širom Srbije.",
+      "U ponudi su jedan stoni i dva samostojeća modela, svi za balon od 18.9 litara i sa garancijom od 24 meseca."
+    ],
+    "includedTitle": "Kome je namenjena veleprodaja",
+    "included": [
+      "Distributerima vode koji korisnicima nude i aparate",
+      "Prodavnicama i preprodavcima",
+      "Firmama koje opremaju više kancelarija ili lokala",
+      "Hotelima, klinikama, teretanama i drugim objektima kojima treba više aparata"
+    ],
+    "steps": [
+      {
+        "title": "Pošaljite upit",
+        "text": "Navedite modele, okvirnu količinu i mesto isporuke."
+      },
+      {
+        "title": "Dobijate ponudu",
+        "text": "Cenu i uslove prilagođavamo količini."
+      },
+      {
+        "title": "Dogovaramo isporuku",
+        "text": "Aparate šaljemo na adresu bilo gde u Srbiji."
+      }
+    ],
+    "faqs": [
+      {
+        "question": "Koje modele mogu da naručim?",
+        "answer": "Harmony White (stoni, termoelektrični), Glacier White i Glacier Silver (samostojeći, kompresorski)."
+      },
+      {
+        "question": "Kolika je veleprodajna cena?",
+        "answer": "Zavisi od modela i količine. Pošaljite nam upit i dobićete ponudu."
+      },
+      {
+        "question": "Da li aparati imaju garanciju?",
+        "answer": "Da, svi modeli imaju garanciju od 24 meseca."
+      }
+    ],
+    "related": [
+      {
+        "label": "Aparati za vodu: modeli i cene",
+        "href": "/katalog/aparati/"
+      },
+      {
+        "label": "Servis aparata",
+        "href": "/usluge/servis-aparata-za-vodu/"
+      }
+    ]
+  }
+]

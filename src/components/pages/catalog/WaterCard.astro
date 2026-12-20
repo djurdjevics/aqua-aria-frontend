@@ -2,6 +2,8 @@
 import type { CollectionEntry } from "astro:content";
 import { Image } from "astro:assets";
 import ButtonLinkPrimary from "@components/ButtonLinkPrimary.astro";
+import WaterComposition from "./WaterComposition.astro";
+import { waterUrl } from "../../../config/site";
 
 interface Props {
   water: CollectionEntry<"waters">;
@@ -12,33 +14,21 @@ const { water } = Astro.props;
 
 <div class="bg-secondary rounded-sm md:grid md:grid-cols-2">
   <div class="w-full relative rounded-sm overflow-hidden">
-    <Image class="w-full h-full" src={water.data.image} alt={water.data.name} width={1200} height={600} />
+    <Image class="w-full h-full" src={water.data.image} alt={water.data.imageAlt} width={1200} height={600} />
   </div>
   <div class="py-6 px-4 md:p-[18px] lg:p-7">
     <div class="flex items-center justify-between text-bg">
-      <p class="font-display text-[20px] leading-[120%] lg:text-[2rem]">
-        {water.data.name}
-        {water.data.volume}
-        <br class="md:hidden" />balon
-      </p>
+      <h2 class="font-display text-[20px] leading-[120%] lg:text-[2rem]">
+        <a href={waterUrl(water.data.slug)}>{water.data.name} {water.data.volume} <br class="md:hidden" />balon</a>
+      </h2>
     </div>
     <p class="text-xs text-white/80 mt-2 md:mt-1 lg:text-base lg:mt-3">{water.data.description}</p>
     <div class="mt-5 lg:mt-9">
-      <p class="text-bg lg:text-[24px]">Sastav vode</p>
-      {
-        water.data.composition.map((composition, index) => (
-          <Fragment key={index}>
-            <div class="flex text-xs mt-4 text-bg/80 items-center justify-between lg:text-base">
-              <span>{composition.substance}</span>
-              <span>{composition.amount}</span>
-            </div>
-            <hr class="w-full text-white/80" />
-          </Fragment>
-        ))
-      }
+      <h3 class="text-bg lg:text-[24px]">Sastav vode</h3>
+      <WaterComposition composition={water.data.composition} class="text-bg/80" />
     </div>
     <div class="w-full flex items-end flex-col">
-      <ButtonLinkPrimary href="/kontakt/" label="Kontakt" classNames="mt-12 lg:px-12" />
+      <ButtonLinkPrimary href={waterUrl(water.data.slug)} label="Saznaj više" classNames="mt-12 lg:px-12" />
     </div>
   </div>
 </div>

@@ -1,11 +1,12 @@
 ---
 interface Props {
   type: "Kompresorski" | "Termoelektrični";
+  placement: "Stoni" | "Samostojeći";
 }
 
-const { type } = Astro.props;
+const { type, placement } = Astro.props;
 ---
 
 <span class="inline-block rounded-sm text-xs font-semibold bg-transparent md:text-sm">
-  {type} aparat
+  {placement} {type.toLowerCase()} aparat za vodu
 </span>

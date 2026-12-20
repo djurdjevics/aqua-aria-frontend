@@ -1,22 +1,125 @@
 ---
 import { getCollection } from "astro:content";
+import Breadcrumbs from "@components/Breadcrumbs.astro";
 import Container from "@components/Container.astro";
+import Faq from "@components/Faq.astro";
 import RootLayout from "@layouts/RootLayout.astro";
 import CatalogHeader from "@components/pages/catalog/CatalogHeader.astro";
 import Dispensers from "@components/pages/catalog/Dispensers.astro";
 import CallToAction from "@components/CallToAction.astro";
 import WaveIntersection from "@components/pages/root/intersection/WaveIntersection.astro";
+import { dispenserUrl } from "../../../config/site";
 
 const dispensers = await getCollection("dispensers");
+
+const mainSpecLabels = { dimensions: "Dimenzije", weight: "Težina", volume: "Balon" };
+
+// Redovi tabele se prave iz podataka o proizvodima, pa se menjaju zajedno sa njima
+const rows = [
+  { label: "Postavljanje", values: dispensers.map(({ data }) => data.placement) },
+  { label: "Vrsta hlađenja", values: dispensers.map(({ data }) => data.type) },
+  ...dispensers[0].data.otherSpecs.map(({ category }) => ({
+    label: category,
+    values: dispensers.map(({ data }) => data.otherSpecs.find((spec) => spec.category === category)?.value ?? "–"),
+  })),
+  ...dispensers[0].data.mainSpecs.map(({ category }) => ({
+    label: mainSpecLabels[category],
+    values: dispensers.map(({ data }) => data.mainSpecs.find((spec) => spec.category === category)?.value ?? "–"),
+  })),
+  { label: "Garancija", values: dispensers.map(() => "24 meseca") },
+  { label: "Cena", values: dispensers.map(({ data }) => `${data.price.toLocaleString("de-DE")} rsd`) },
+];
+
+const faqs = [
+  {
+    question: "Koja je razlika između kompresorskog i termoelektričnog aparata?",
+    answer:
+      "Kompresorski aparat hladi vodu na 5-8 °C i daje 2 litra hladne vode na sat, pa je bolji za veću potrošnju. Termoelektrični hladi na 12-13 °C i daje 0.8 litara na sat, ali je manji, lakši i povoljniji.",
+  },
+  {
+    question: "Koji aparat da izaberem za kancelariju?",
+    answer:
+      "Za manju kancelariju dovoljan je stoni Harmony White. Ako aparat koristi više ljudi, preporučujemo samostojeći Glacier White ili Glacier Silver, jer brže hlade i daju više hladne vode.",
+  },
+  { question: "Da li aparate šaljete van Zrenjanina?", answer: "Da, aparate šaljemo širom Srbije." },
+  {
+    question: "Da li aparat mora da se priključi na vodovod?",
+    answer: "Ne. Aparat koristi balon od 18.9 litara i potrebna mu je samo utičnica.",
+  },
+  {
+    question: "Koliko često aparat treba čistiti?",
+    answer: "Preporučujemo sanitaciju na svakih 6 do 12 meseci, u zavisnosti od vode koju koristite.",
+  },
+];
 ---
 
 <RootLayout
-  title="Aparati za vodu – cene i prodaja, Zrenjanin | Aqua Aria"
+  title="Aparati za vodu Zrenjanin – modeli i cene | Aqua Aria"
   metaDescription="Aparati za vodu sa balonom: stoni i samostojeći modeli sa hladnom i toplom vodom, od 7.700 rsd. Garancija 24 meseca, slanje širom Srbije."
 >
-  <Container className="py-14 md:py-18 lg:py-24">
-    <CatalogHeader title="Aparati za vodu" active="aparati" />
+  <Container className="pt-8 pb-14 md:pt-12 lg:pb-24">
+    <Breadcrumbs items={[{ label: "Katalog", href: "/katalog/" }, { label: "Aparati", href: "/katalog/aparati/" }]} />
+    <div class="mt-10">
+      <CatalogHeader title="Aparati za vodu" active="aparati" />
+    </div>
+    <p class="mx-auto mb-12 max-w-3xl text-center text-secondary/80 lg:text-lg">
+      Aqua Aria iz Zrenjanina prodaje aparate za hladnu i toplu vodu, za balon od 18.9 litara. Birajte između stonog modela za dom i manju kancelariju i
+      samostojećih modela za veću potrošnju. Svi imaju garanciju od 24 meseca, a šaljemo ih širom Srbije.
+    </p>
     <Dispensers dispensers={dispensers} />
+  </Container>
+
+  <Container className="pb-14 lg:pb-24">
+    <h2 class="font-display text-3xl text-secondary md:text-5xl">Uporedite aparate</h2>
+    <div class="mt-6 overflow-x-auto" tabindex="0" role="region" aria-label="Uporedna tabela aparata">
+      <table class="w-full min-w-[600px] text-left text-secondary">
+        <thead>
+          <tr class="border-b-2 border-secondary">
+            <th scope="col" class="py-3 pr-4">Karakteristika</th>
+            {
+              dispensers.map(({ data }) => (
+                <th scope="col" class="py-3 pr-4">
+                  <a class="underline underline-offset-4" href={dispenserUrl(data.slug)}>{data.name}</a>
+                </th>
+              ))
+            }
+          </tr>
+        </thead>
+        <tbody>
+          {
+            rows.map(({ label, values }) => (
+              <tr class="border-b border-secondary/10">
+                <th scope="row" class="py-3 pr-4 font-normal text-secondary/80">{label}</th>
+                {values.map((value) => <td class="py-3 pr-4">{value}</td>)}
+              </tr>
+            ))
+          }
+        </tbody>
+      </table>
+    </div>
+    <div class="mt-14 grid gap-6 md:grid-cols-2">
+      <div class="rounded-sm border-2 border-secondary/10 p-6">
+        <h2 class="font-display text-2xl text-secondary">Kupujete veću količinu?</h2>
+        <p class="mt-3 text-secondary/80">
+          Za distributere, preprodavce i firme koje opremaju više prostora nudimo posebne uslove. Pogledajte <a
+            class="underline underline-offset-4"
+            href="/veleprodaja-aparata-za-vodu/">veleprodaju aparata za vodu</a
+          >.
+        </p>
+      </div>
+      <div class="rounded-sm border-2 border-secondary/10 p-6">
+        <h2 class="font-display text-2xl text-secondary">Već imate aparat?</h2>
+        <p class="mt-3 text-secondary/80">
+          U Zrenjaninu i okolini radimo <a class="underline underline-offset-4" href="/usluge/servis-aparata-za-vodu/">servis</a> i <a
+            class="underline underline-offset-4"
+            href="/usluge/sanitacija-aparata-za-vodu/">sanitaciju aparata</a
+          >, a stari aparat možemo i da <a class="underline underline-offset-4" href="/usluge/otkup-aparata-za-vodu/">otkupimo</a>.
+        </p>
+      </div>
+    </div>
+    <div class="mt-14">
+      <Faq faqs={faqs} />
+    </div>
   </Container>
   <WaveIntersection />
   <CallToAction />
