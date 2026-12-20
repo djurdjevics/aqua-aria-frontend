@@ -2,21 +2,71 @@
 import { SITE } from "../config/site";
 ---
 
-<div
-  id="cookie-banner"
-  data-ga-id={SITE.gaId}
-  role="region"
-  aria-label="Saglasnost za kolačiće"
-  class="hidden fixed bottom-4 inset-x-4 z-40 mx-auto max-w-xl rounded-sm border border-secondary/10 bg-white p-5 shadow-lg"
->
-  <p class="text-sm text-secondary">
-    Koristimo Google Analytics kolačiće da bismo razumeli kako se sajt koristi i poboljšali ga. Uključuju se samo uz vašu saglasnost.
-  </p>
-  <div class="mt-4 flex gap-x-3">
-    <button type="button" data-consent="granted" class="cursor-pointer rounded-sm border-2 border-secondary px-5 py-2 text-sm font-semibold">Prihvatam</button>
-    <button type="button" data-consent="denied" class="cursor-pointer rounded-sm border-2 border-secondary px-5 py-2 text-sm font-semibold">Odbijam</button>
+<div id="cookie-banner" data-ga-id={SITE.gaId} role="region" aria-labelledby="cookie-title" class="cookie-banner pointer-events-none fixed inset-x-0 bottom-0 z-40">
+  {/* Isti talas kao na ostatku sajta, ovde kao površina vode koja se podiže */}
+  <svg class="-mb-px block h-9 w-full md:h-14" viewBox="0 24 150 28" preserveAspectRatio="none" aria-hidden="true">
+    <defs>
+      <path id="cookie-wave" d="M-160 44c30 0 58-18 88-18s 58 18 88 18 58-18 88-18 58 18 88 18 v44h-352z"></path>
+    </defs>
+    <use href="#cookie-wave" x="36" y="0" class="fill-primary/40"></use>
+    <use href="#cookie-wave" x="43" y="3.5" class="fill-primary"></use>
+    <use href="#cookie-wave" x="48" y="7.5" class="fill-secondary"></use>
+  </svg>
+  <div class="pointer-events-auto bg-secondary pb-5 md:pb-7">
+    <div class="mx-auto flex max-w-7xl flex-col gap-x-12 gap-y-4 px-4 md:flex-row md:items-center md:justify-between">
+      <div>
+        <p id="cookie-title" class="font-display text-2xl leading-tight text-white lg:text-3xl">Smemo li da brojimo posete?</p>
+        <p class="mt-1 max-w-[60ch] text-sm text-white/80 lg:text-base">
+          Google Analytics kolačići nam pokazuju koje su stranice korisne. Uključujemo ih samo ako prihvatite.
+        </p>
+      </div>
+      <div class="grid shrink-0 grid-cols-2 gap-x-3">
+        <button type="button" data-consent="denied" class="cookie-button border-white/60 text-white hover:border-white hover:bg-white/10">Odbijam</button>
+        <button type="button" data-consent="granted" class="cookie-button border-primary bg-primary text-secondary hover:border-white hover:bg-white">Prihvatam</button>
+      </div>
+    </div>
   </div>
 </div>
+
+<style>
+  .cookie-banner {
+    visibility: hidden;
+    transform: translateY(100%);
+    transition:
+      transform 0.45s ease-in,
+      visibility 0s 0.45s;
+  }
+
+  .cookie-banner[data-open] {
+    visibility: visible;
+    transform: none;
+    transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .cookie-button {
+    min-height: 3rem;
+    padding-inline: 1.75rem;
+    border-width: 2px;
+    border-radius: 0.25rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition:
+      background-color 0.2s,
+      border-color 0.2s;
+  }
+
+  .cookie-button:focus-visible {
+    outline: 2px solid #fff;
+    outline-offset: 3px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .cookie-banner,
+    .cookie-banner[data-open] {
+      transition: none;
+    }
+  }
+</style>
 
 <script>
   const KEY = "analytics-consent";
@@ -50,7 +100,7 @@ import { SITE } from "../config/site";
 
   const consent = readConsent();
   if (consent === "granted") loadAnalytics();
-  else if (consent !== "denied") banner.classList.remove("hidden");
+  else if (consent !== "denied") banner.toggleAttribute("data-open", true);
 
   banner.querySelectorAll<HTMLButtonElement>("[data-consent]").forEach((button) =>
     button.addEventListener("click", () => {
@@ -59,14 +109,14 @@ import { SITE } from "../config/site";
       try {
         localStorage.setItem(KEY, choice);
       } catch {}
-      banner.classList.add("hidden");
+      banner.removeAttribute("data-open");
       if (choice === "granted") loadAnalytics();
       // Povlačenje saglasnosti: učitani Analytics se gasi tek novim učitavanjem stranice
       else if (wasLoaded) location.reload();
     })
   );
 
-  document.getElementById("cookie-settings")?.addEventListener("click", () => banner.classList.remove("hidden"));
+  document.getElementById("cookie-settings")?.addEventListener("click", () => banner.toggleAttribute("data-open", true));
 
   document.addEventListener("click", (event) => {
     const link = (event.target as Element).closest?.('a[href^="tel:"]');
