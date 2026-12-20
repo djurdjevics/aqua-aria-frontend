@@ -7,7 +7,7 @@ import { SITE } from "../config/site";
   data-ga-id={SITE.gaId}
   role="region"
   aria-labelledby="cookie-title"
-  class="hidden fixed inset-x-4 bottom-4 z-40 mx-auto max-w-4xl rounded-md bg-white p-5 shadow-[0_4px_32px_rgb(26_38_47/0.22)] md:bottom-6 md:py-6 md:pl-6 md:pr-12"
+  class="hidden fixed inset-x-4 bottom-4 z-40 mx-auto max-w-4xl rounded-sm bg-white p-5 shadow-[0_4px_32px_rgb(26_38_47/0.22)] md:bottom-6 md:py-6 md:pl-6 md:pr-12"
 >
   <div class="flex flex-col gap-x-10 gap-y-4 md:flex-row md:items-center md:justify-between">
     <div class="flex gap-x-2.5 pr-8 md:pr-0">
@@ -31,17 +31,18 @@ import { SITE } from "../config/site";
         </p>
       </div>
     </div>
+    {/* Dugmad prate izgled ButtonLinkPrimary i ButtonLinkSecondary */}
     <div class="grid shrink-0 grid-cols-2 gap-x-3">
       <button
         type="button"
         data-consent="denied"
-        class="h-11 cursor-pointer rounded-md border-2 border-secondary bg-white px-5 text-sm font-semibold text-secondary transition-colors duration-300 hover:bg-secondary/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+        class="h-11 cursor-pointer rounded-sm border-2 border-secondary/50 bg-white px-6 text-sm font-semibold uppercase text-secondary transition-colors duration-300 hover:bg-secondary hover:text-bg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-secondary"
         >Odbijam</button
       >
       <button
         type="button"
         data-consent="granted"
-        class="h-11 cursor-pointer rounded-md border-2 border-secondary bg-secondary px-5 text-sm font-semibold text-bg transition-colors duration-300 hover:bg-secondary/85 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+        class="h-11 cursor-pointer rounded-sm bg-primary px-6 text-sm font-semibold uppercase text-bg transition-colors duration-300 hover:bg-primary/90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-secondary"
         >Prihvatam</button
       >
     </div>
