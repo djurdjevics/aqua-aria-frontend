@@ -1,0 +1,23 @@
+---
+import { getCollection } from "astro:content";
+import Container from "@components/Container.astro";
+import RootLayout from "@layouts/RootLayout.astro";
+import CatalogHeader from "@components/pages/catalog/CatalogHeader.astro";
+import Waters from "@components/pages/catalog/Waters.astro";
+import CallToAction from "@components/CallToAction.astro";
+import WaveIntersection from "@components/pages/root/intersection/WaveIntersection.astro";
+
+const waters = await getCollection("waters");
+---
+
+<RootLayout
+  title="Voda za aparate u balonima 18.9L, Zrenjanin | Aqua Aria"
+  metaDescription="Voda za aparate u balonima od 18.9L: Golijska Ledena i Kremanska voda. Dostava svakog dana u Zrenjaninu, u okolini po dogovoru. Pozovite nas!"
+>
+  <Container className="py-14 md:py-18 lg:py-24">
+    <CatalogHeader title="Voda za aparate" active="vode" />
+    <Waters waters={waters} />
+  </Container>
+  <WaveIntersection />
+  <CallToAction />
+</RootLayout>

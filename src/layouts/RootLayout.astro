@@ -1,22 +1,43 @@
 ---
 import Header from "../components/Header.astro";
 import Footer from "@components/Footer.astro";
+import Analytics from "@components/Analytics.astro";
+import { SITE } from "../config/site";
 import "../styles/global.css";
 
 interface Props {
   title: string;
-  metaDescription?: string;
+  metaDescription: string;
+  /** Apsolutna ili relativna adresa slike za deljenje */
+  image?: string;
+  ogType?: "website" | "product";
+  noindex?: boolean;
 }
 
-const { title, metaDescription } = Astro.props;
+const { title, metaDescription, image = "/og-image.jpg", ogType = "website", noindex = false } = Astro.props;
+
+// Uvek ista adresa: bez parametara i sa kosom crtom na kraju
+const canonical = new URL(Astro.url.pathname.replace(/\/?$/, "/"), SITE.url).href;
+const imageUrl = new URL(image, SITE.url).href;
 ---
 
 <!doctype html>
-<html lang="en">
+<html lang="sr-Latn">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width" />
-    <meta property="og:image" content="https://aquaaria.rs/logo.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={metaDescription} />
+    {noindex ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={canonical} />}
+    <meta property="og:type" content={ogType} />
+    <meta property="og:site_name" content={SITE.name} />
+    <meta property="og:locale" content="sr_RS" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={metaDescription} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={imageUrl} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="icon" type="image/x-icon" href="/favicon.ico" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -25,11 +46,7 @@ const { title, metaDescription } = Astro.props;
       rel="stylesheet"
     />
     <meta name="generator" content={Astro.generator} />
-    <meta
-      name="description"
-      content={metaDescription}
-    />
-    <title>{title}</title>
+    <slot name="head" />
   </head>
   <body class="font-sans antialiased relative">
     <Header />
@@ -37,5 +54,6 @@ const { title, metaDescription } = Astro.props;
       <slot />
     </main>
     <Footer />
+    <Analytics />
   </body>
 </html>

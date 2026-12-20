@@ -1,0 +1,23 @@
+---
+import { getCollection } from "astro:content";
+import Container from "@components/Container.astro";
+import RootLayout from "@layouts/RootLayout.astro";
+import CatalogHeader from "@components/pages/catalog/CatalogHeader.astro";
+import Dispensers from "@components/pages/catalog/Dispensers.astro";
+import CallToAction from "@components/CallToAction.astro";
+import WaveIntersection from "@components/pages/root/intersection/WaveIntersection.astro";
+
+const dispensers = await getCollection("dispensers");
+---
+
+<RootLayout
+  title="Aparati za vodu – cene i prodaja, Zrenjanin | Aqua Aria"
+  metaDescription="Aparati za vodu sa balonom: stoni i samostojeći modeli sa hladnom i toplom vodom, od 7.700 rsd. Garancija 24 meseca, slanje širom Srbije."
+>
+  <Container className="py-14 md:py-18 lg:py-24">
+    <CatalogHeader title="Aparati za vodu" active="aparati" />
+    <Dispensers dispensers={dispensers} />
+  </Container>
+  <WaveIntersection />
+  <CallToAction />
+</RootLayout>

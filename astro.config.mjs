@@ -2,13 +2,20 @@
 import { defineConfig } from "astro/config";
 
 import netlify from "@astrojs/netlify";
+import sitemap from "@astrojs/sitemap";
 
 import tailwindcss from "@tailwindcss/vite";
 
 // https://astro.build/config
 export default defineConfig({
+  site: "https://aquaaria.rs",
+  trailingSlash: "always",
   adapter: netlify(),
-  integrations: [],
+  integrations: [sitemap()],
+  redirects: {
+    // Stara adresa mape sajta, prijavljena u Search Console
+    "/sitemap.xml": "/sitemap-index.xml",
+  },
 
   vite: {
     plugins: [tailwindcss()],

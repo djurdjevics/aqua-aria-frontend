@@ -1,0 +1,26 @@
+---
+import Container from "@components/Container.astro";
+import ButtonLinkPrimary from "@components/ButtonLinkPrimary.astro";
+import WaveIntersection from "@components/pages/root/intersection/WaveIntersection.astro";
+import RootLayout from "@layouts/RootLayout.astro";
+
+const links = [
+  { href: "/katalog/aparati/", label: "Aparati za vodu" },
+  { href: "/katalog/vode/", label: "Voda u balonima" },
+  { href: "/usluge/", label: "Usluge" },
+  { href: "/kontakt/", label: "Kontakt" },
+];
+---
+
+<RootLayout title="Stranica nije pronađena | Aqua Aria" metaDescription="Stranica koju tražite ne postoji ili je premeštena." noindex>
+  <Container className="py-20 text-center lg:py-32">
+    <p class="font-display text-7xl text-primary">404</p>
+    <h1 class="mt-4 font-display text-4xl text-secondary md:text-6xl">Stranica nije pronađena</h1>
+    <p class="mt-4 text-secondary/80">Stranica koju tražite ne postoji ili je premeštena. Možda vam pomogne nešto od ovoga:</p>
+    <ul class="mt-6 flex flex-wrap justify-center gap-x-8 gap-y-3">
+      {links.map(({ href, label }) => <li><a class="font-semibold underline underline-offset-4" href={href}>{label}</a></li>)}
+    </ul>
+    <ButtonLinkPrimary href="/" label="Početna" classNames="mt-10 w-auto" />
+  </Container>
+  <WaveIntersection />
+</RootLayout>

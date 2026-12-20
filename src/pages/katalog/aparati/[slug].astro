@@ -1,57 +1,56 @@
 ---
-import { getEntry } from "astro:content";
+import type { CollectionEntry } from "astro:content";
+import { getCollection } from "astro:content";
 import Container from "@components/Container.astro";
-import RootLayout from "../../layouts/RootLayout.astro";
+import RootLayout from "@layouts/RootLayout.astro";
 import ProductImages from "@components/pages/catalog/ProductImages.astro";
 import ProductContent from "@components/pages/catalog/ProductContent.astro";
-import ButtonLinkPrimary from "../../components/ButtonLinkPrimary.astro";
+import ButtonLinkPrimary from "@components/ButtonLinkPrimary.astro";
 import MoreDispensers from "@components/pages/catalog/MoreDispensers.astro";
 import ProductImagesDesktop from "@components/pages/catalog/ProductImagesDesktop.astro";
 import CallToAction from "@components/CallToAction.astro";
 import WaveIntersection from "@components/pages/root/intersection/WaveIntersection.astro";
-export const prerender = false;
 
-const params = Astro.params;
-
-if (params.slug === undefined) {
-  return Astro.redirect("/404");
+export async function getStaticPaths() {
+  const dispensers = await getCollection("dispensers");
+  return dispensers.map((dispenser) => ({ params: { slug: dispenser.data.slug }, props: { dispenser } }));
 }
 
-const dispenser = await getEntry("dispensers", `/katalog/${params.slug}`);
-
-if (!dispenser) {
-  return Astro.redirect("/404");
+interface Props {
+  dispenser: CollectionEntry<"dispensers">;
 }
+
+const { dispenser } = Astro.props;
 ---
 
-<RootLayout title={`Aqua Aria | ${dispenser?.data?.name}`} metaDescription={dispenser?.data?.metaDescription}>
+<RootLayout title={`Aqua Aria | ${dispenser.data.name}`} metaDescription={dispenser.data.metaDescription} ogType="product">
   <div class="relative pb-14 lg:pb-24">
     <Container className="py-14 md:py-12">
-      <header class="flex items-center gap-x-4 text-xs flex-wrap">
+      <nav aria-label="Putanja" class="flex items-center gap-x-4 text-xs flex-wrap">
         <a class="uppercase" href="/">Početna</a>
         <span>/</span>
-        <a class="uppercase" href="/katalog">Katalog</a>
+        <a class="uppercase" href="/katalog/">Katalog</a>
         <span>/</span>
-        <a class="uppercase" href={`/katalog?q=${params.slug?.split("/")[0]}`}>{params.slug?.split("/")[0]}</a>
+        <a class="uppercase" href="/katalog/aparati/">Aparati</a>
         <span>/</span>
-        <span class="uppercase font-bold">{params.slug?.split("/")[1]}</span>
-      </header>
+        <span class="uppercase font-bold" aria-current="page">{dispenser.data.name}</span>
+      </nav>
     </Container>
     <div class="md:grid md:grid-cols-2 md:relative md:h-full md:max-w-7xl mx-auto">
-      <ProductImages images={dispenser?.data.images} />
-      <ProductImagesDesktop images={dispenser?.data.images} />
+      <ProductImages images={dispenser.data.images} />
+      <ProductImagesDesktop images={dispenser.data.images} />
       <div class="md:sticky md:top-4 md:h-max md:overflow-hidden">
         <Container className="pt-13 pb-9 md:pt-0 md:h-full lg:pl-9">
           <ProductContent data={dispenser} />
         </Container>
         <div class="inline-flex justify-center w-full px-4 pb-14 md:justify-start md:pl-4 lg:pl-9">
-          <ButtonLinkPrimary href="/kontakt" label="Kontakt" />
+          <ButtonLinkPrimary href="/kontakt/" label="Kontakt" />
         </div>
       </div>
     </div>
     <Container className="py-14">
       <h2 class="text-3xl md:text-5xl text-secondary font-display md:col-span-2 lg:col-span-3">Pogledajte i ostale modele</h2>
-      <MoreDispensers />
+      <MoreDispensers currentSlug={dispenser.data.slug} />
     </Container>
   </div>
   <WaveIntersection />

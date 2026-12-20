@@ -1,0 +1,78 @@
+---
+import { SITE } from "../config/site";
+---
+
+<div
+  id="cookie-banner"
+  data-ga-id={SITE.gaId}
+  role="region"
+  aria-label="Saglasnost za kolačiće"
+  class="hidden fixed bottom-4 inset-x-4 z-40 mx-auto max-w-xl rounded-sm border border-secondary/10 bg-white p-5 shadow-lg"
+>
+  <p class="text-sm text-secondary">
+    Koristimo Google Analytics kolačiće da bismo razumeli kako se sajt koristi i poboljšali ga. Uključuju se samo uz vašu saglasnost.
+  </p>
+  <div class="mt-4 flex gap-x-3">
+    <button type="button" data-consent="granted" class="cursor-pointer rounded-sm border-2 border-secondary px-5 py-2 text-sm font-semibold">Prihvatam</button>
+    <button type="button" data-consent="denied" class="cursor-pointer rounded-sm border-2 border-secondary px-5 py-2 text-sm font-semibold">Odbijam</button>
+  </div>
+</div>
+
+<script>
+  const KEY = "analytics-consent";
+  const banner = document.getElementById("cookie-banner")!;
+  const gaId = banner.dataset.gaId!;
+  // Merimo samo pravi sajt, ne lokalni razvoj ni probne verzije
+  const isLive = location.hostname === "aquaaria.rs";
+  const w = window as any;
+
+  function readConsent() {
+    try {
+      return localStorage.getItem(KEY);
+    } catch {
+      return null;
+    }
+  }
+
+  function loadAnalytics() {
+    if (!isLive || w.gtag) return;
+    w.dataLayer = w.dataLayer || [];
+    w.gtag = function () {
+      w.dataLayer.push(arguments);
+    };
+    w.gtag("js", new Date());
+    w.gtag("config", gaId);
+    const script = document.createElement("script");
+    script.async = true;
+    script.src = `https://www.googletagmanager.com/gtag/js?id=${gaId}`;
+    document.head.append(script);
+  }
+
+  const consent = readConsent();
+  if (consent === "granted") loadAnalytics();
+  else if (consent !== "denied") banner.classList.remove("hidden");
+
+  banner.querySelectorAll<HTMLButtonElement>("[data-consent]").forEach((button) =>
+    button.addEventListener("click", () => {
+      const choice = button.dataset.consent!;
+      const wasLoaded = Boolean(w.gtag);
+      try {
+        localStorage.setItem(KEY, choice);
+      } catch {}
+      banner.classList.add("hidden");
+      if (choice === "granted") loadAnalytics();
+      // Povlačenje saglasnosti: učitani Analytics se gasi tek novim učitavanjem stranice
+      else if (wasLoaded) location.reload();
+    })
+  );
+
+  document.getElementById("cookie-settings")?.addEventListener("click", () => banner.classList.remove("hidden"));
+
+  document.addEventListener("click", (event) => {
+    const link = (event.target as Element).closest?.('a[href^="tel:"]');
+    if (link) w.gtag?.("event", "phone_click", { link_url: link.getAttribute("href"), page_path: location.pathname });
+  });
+
+  // Kontakt stranica označava uspešno poslatu poruku
+  if (document.querySelector("[data-form-success]")) w.gtag?.("event", "generate_lead");
+</script>
