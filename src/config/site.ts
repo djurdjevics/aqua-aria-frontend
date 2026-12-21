@@ -13,6 +13,7 @@ export const SITE = {
     { label: "Subota", value: "09–14h", schema: "Sa 09:00-14:00" },
   ],
   facebook: "https://www.facebook.com/people/Aqua-Aria-Zrenjanin/61561192065309/",
+  instagram: "https://www.instagram.com/aquaaria_zr/",
   gaId: "G-MN97HP8RDX",
 } as const;
 

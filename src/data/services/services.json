@@ -3,11 +3,11 @@
     "slug": "dostava-vode-zrenjanin",
     "order": 1,
     "anchor": "prodaja",
-    "name": "Dostava vode",
-    "heading": "Dostava vode u balonima – Zrenjanin i okolina",
-    "metaTitle": "Dostava vode Zrenjanin – baloni od 18.9L | Aqua Aria",
-    "metaDescription": "Dostava i distribucija vode u balonima od 18.9L u Zrenjaninu svakog dana, na kućnu ili poslovnu adresu. U okolnim mestima po dogovoru.",
-    "short": "Vodu u balonima od 18.9L donosimo na vašu adresu u Zrenjaninu svakog dana, a u okolnim mestima po dogovoru.",
+    "name": "Prodaja i dostava vode",
+    "heading": "Prodaja i dostava vode u balonima – Zrenjanin i okolina",
+    "metaTitle": "Prodaja i dostava vode Zrenjanin – baloni 18.9L | Aqua Aria",
+    "metaDescription": "Prodaja i dostava vode u balonima od 18.9L u Zrenjaninu: Golijska Ledena i Kremanska voda, svakog dana na vašu adresu. U okolini po dogovoru.",
+    "short": "Prodajemo vodu u balonima od 18.9L i donosimo je na vašu adresu u Zrenjaninu svakog dana, a u okolnim mestima po dogovoru.",
     "image": "../../assets/images/prodaja-vode.jpg",
     "imageAlt": "Baloni sa vodom dostavljeni ispred ulaznih vrata kuće",
     "intro": [
@@ -38,6 +38,10 @@
     ],
     "faqs": [
       {
+        "question": "Gde mogu da kupim vodu u balonima u Zrenjaninu?",
+        "answer": "Kod nas: prodajemo vodu u balonima od 18.9 litara i donosimo je na vašu adresu u Zrenjaninu svakog dana, a u okolnim mestima po dogovoru."
+      },
+      {
         "question": "Da li dostavljate vodu svakog dana?",
         "answer": "Da, u Zrenjaninu dostavljamo svakog dana. Za mesta u okolini dan dostave dogovaramo telefonom."
       },
@@ -47,10 +51,10 @@
       },
       {
         "question": "Da li mi je potreban aparat za vodu?",
-        "answer": "Aparat je najpraktičniji način da koristite balon od 18.9 litara, jer vodu i hladi i greje. Ako ga nemate, možete ga kupiti kod nas."
+        "answer": "Aparat je najpraktičniji način da koristite balon od 18.9 litara, jer vodu i hladi i greje. Ako ga nemate, možete ga kupiti kod nas ili iznajmiti uz kupovinu vode."
       },
       {
-        "question": "Koliko košta dostava vode?",
+        "question": "Koliko košta voda sa dostavom?",
         "answer": "Pozovite nas ili pošaljite poruku sa adresom i brojem balona, i poslaćemo vam ponudu."
       }
     ],
@@ -194,8 +198,83 @@
     ]
   },
   {
-    "slug": "otkup-aparata-za-vodu",
+    "slug": "najam-aparata-za-vodu",
     "order": 5,
+    "anchor": "najam",
+    "name": "Najam aparata",
+    "heading": "Najam aparata za vodu uz kupovinu vode",
+    "metaTitle": "Najam aparata za vodu Zrenjanin – uz vodu u balonu | Aqua Aria",
+    "metaDescription": "Iznajmite aparat za vodu uz kupovinu vode u balonima: najmanje 3 balona mesečno za termoelektrični, 4 za kompresorski. Održavanje je naše.",
+    "short": "Aparat za vodu dobijate u najam uz kupovinu vode od nas, najmanje 3 ili 4 balona mesečno. Održavanje aparata je naše.",
+    "image": "../../assets/images/glacier_white_side_open_shadow.jpg",
+    "imageAlt": "Samostojeći kompresorski aparat za vodu Glacier White sa otvorenim ormarićem",
+    "imageContain": true,
+    "intro": [
+      "Ne morate da kupujete aparat za vodu. Kada vodu u balonima kupujete od nas, aparat možete da iznajmite, a o njegovom održavanju brinemo mi. Najam je dostupan i domaćinstvima i firmama.",
+      "Jedini uslov je mesečna kupovina vode: najmanje 3 balona od 18.9 litara za termoelektrični aparat, odnosno 4 balona za kompresorski. Ako poželite da aparat zadržite, možete ga kupiti u bilo kom trenutku."
+    ],
+    "includedTitle": "Šta dobijate",
+    "included": [
+      "Aparat za hladnu i toplu vodu, bez kupovine aparata",
+      "Održavanje aparata za sve vreme najma",
+      "Vodu u balonima od 18.9L, sa dostavom na vašu adresu",
+      "Mogućnost da aparat kupite kad god poželite",
+      "Najam i za domaćinstva i za firme"
+    ],
+    "steps": [
+      {
+        "title": "Pozovite ili pošaljite poruku",
+        "text": "Recite nam adresu, koliko vode trošite i koji aparat vam odgovara."
+      },
+      {
+        "title": "Izaberite aparat",
+        "text": "Termoelektrični uz najmanje 3 balona mesečno, kompresorski uz najmanje 4."
+      },
+      {
+        "title": "Koristite aparat, mi ga održavamo",
+        "text": "Vodu redovno poručujete od nas, a o održavanju aparata brinemo mi."
+      }
+    ],
+    "faqs": [
+      {
+        "question": "Koliko vode moram da kupujem mesečno?",
+        "answer": "Najmanje 3 balona od 18.9 litara mesečno za termoelektrični aparat, a najmanje 4 balona za kompresorski."
+      },
+      {
+        "question": "Koji aparat da izaberem?",
+        "answer": "Kompresorski hladi vodu na 5-8 °C i daje 2 litra hladne vode na sat, pa je bolji za veću potrošnju. Termoelektrični hladi na 12-13 °C i daje 0.8 litara na sat, i dovoljan je za dom ili manju kancelariju."
+      },
+      {
+        "question": "Ko održava aparat?",
+        "answer": "Mi. Dok je aparat u najmu, o njegovom održavanju brinemo mi."
+      },
+      {
+        "question": "Mogu li kasnije da kupim iznajmljeni aparat?",
+        "answer": "Da, aparat možete kupiti u bilo kom trenutku. Javite nam se i dogovorićemo kupovinu."
+      },
+      {
+        "question": "Da li najam važi i za firme?",
+        "answer": "Da, aparat mogu da iznajme i domaćinstva i firme."
+      }
+    ],
+    "related": [
+      {
+        "label": "Prodaja i dostava vode",
+        "href": "/usluge/dostava-vode-zrenjanin/"
+      },
+      {
+        "label": "Voda za aparate: naša ponuda",
+        "href": "/katalog/vode/"
+      },
+      {
+        "label": "Aparati za vodu: modeli i cene",
+        "href": "/katalog/aparati/"
+      }
+    ]
+  },
+  {
+    "slug": "otkup-aparata-za-vodu",
+    "order": 6,
     "anchor": "otkup",
     "name": "Otkup aparata",
     "heading": "Otkup polovnih aparata za vodu",
@@ -257,7 +336,7 @@
   {
     "slug": "veleprodaja-aparata-za-vodu",
     "path": "/veleprodaja-aparata-za-vodu/",
-    "order": 6,
+    "order": 7,
     "anchor": "veleprodaja",
     "name": "Veleprodaja aparata",
     "heading": "Veleprodaja aparata za vodu",

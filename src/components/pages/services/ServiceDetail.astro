@@ -17,12 +17,15 @@ import { servicePath } from "../../../utils/services";
 
 interface Props {
   service: CollectionEntry<"services">;
+  /** Stranice između "Usluge" i ove stranice u putanji */
+  parents?: { label: string; href: string }[];
 }
 
-const { service } = Astro.props;
+const { service, parents = [] } = Astro.props;
 const { data } = service;
 const href = servicePath(service);
-const topic = SERVICE_TYPES.find((type) => data.name.startsWith(type));
+// "Prodaja i dostava vode" -> tema "Dostava vode"
+const topic = SERVICE_TYPES.find((type) => data.name.toLowerCase().includes(type.toLowerCase()));
 const contactHref = topic ? `/kontakt/?tema=${encodeURIComponent(topic)}` : "/kontakt/";
 ---
 
@@ -32,7 +35,7 @@ const contactHref = topic ? `/kontakt/?tema=${encodeURIComponent(topic)}` : "/ko
     graph={[serviceSchema({ name: data.name, description: data.metaDescription, href, area: data.slug.startsWith("veleprodaja") ? "Srbija" : "Zrenjanin" })]}
   />
   <Container className="pt-8 pb-14 md:pt-12">
-    <Breadcrumbs items={[{ label: "Usluge", href: "/usluge/" }, { label: data.name, href }]} />
+    <Breadcrumbs items={[{ label: "Usluge", href: "/usluge/" }, ...parents, { label: data.name, href }]} />
     <div class="mt-8 grid gap-8 md:grid-cols-2 md:items-center md:gap-x-12">
       <div>
         <h1 class="font-display text-4xl leading-[110%] text-secondary lg:text-6xl">{data.heading}</h1>

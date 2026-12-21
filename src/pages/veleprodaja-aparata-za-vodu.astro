@@ -1,8 +1,9 @@
 ---
 import { getCollection } from "astro:content";
 import ServiceDetail from "@components/pages/services/ServiceDetail.astro";
+import { SALES_PAGE } from "../utils/services";
 
 const [service] = await getCollection("services", ({ data }) => data.slug === "veleprodaja-aparata-za-vodu");
 ---
 
-<ServiceDetail service={service} />
+<ServiceDetail service={service} parents={[{ label: SALES_PAGE.name, href: SALES_PAGE.href }]} />

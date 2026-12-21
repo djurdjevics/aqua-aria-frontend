@@ -3,11 +3,13 @@ import { SITE } from "../config/site";
 
 const links = [
   { href: "/katalog/aparati/", label: "Aparati za vodu" },
-  { href: "/usluge/dostava-vode-zrenjanin/", label: "Dostava vode" },
+  { href: "/usluge/dostava-vode-zrenjanin/", label: "Prodaja i dostava vode" },
   { href: "/katalog/vode/", label: "Voda za aparate" },
   { href: "/usluge/servis-aparata-za-vodu/", label: "Servis aparata" },
-  { href: "/veleprodaja-aparata-za-vodu/", label: "Veleprodaja" },
+  { href: "/usluge/prodaja-aparata-za-vodu/", label: "Prodaja aparata" },
   { href: "/usluge/sanitacija-aparata-za-vodu/", label: "Sanitacija aparata" },
+  { href: "/veleprodaja-aparata-za-vodu/", label: "Veleprodaja" },
+  { href: "/usluge/najam-aparata-za-vodu/", label: "Najam aparata" },
   { href: "/o-nama/", label: "O nama" },
   { href: "/usluge/otkup-aparata-za-vodu/", label: "Otkup aparata" },
   { href: "/kontakt/", label: "Kontakt" },
@@ -73,6 +75,9 @@ const links = [
         ></path>
       </svg>
       <div class="flex items-center gap-x-4">
+        <a class="h-6 w-6 block" href={SITE.instagram} target="_blank" rel="noopener">
+          <img src="/instagram-icon.svg" width="24" height="24" alt="Aqua Aria na Instagramu" />
+        </a>
         <a class="h-6 w-6 block" href={SITE.facebook} target="_blank" rel="noopener">
           <img src="/facebook-icon.svg" width="24" height="24" alt="Aqua Aria na Facebook-u" />
         </a>

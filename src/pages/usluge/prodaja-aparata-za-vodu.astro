@@ -1,0 +1,111 @@
+---
+import { getCollection } from "astro:content";
+import { Image } from "astro:assets";
+import Breadcrumbs from "@components/Breadcrumbs.astro";
+import ButtonLinkPrimary from "@components/ButtonLinkPrimary.astro";
+import ButtonLinkSecondary from "@components/ButtonLinkSecondary.astro";
+import CallToAction from "@components/CallToAction.astro";
+import Container from "@components/Container.astro";
+import JsonLd from "@components/seo/JsonLd.astro";
+import { serviceSchema } from "@components/seo/schema";
+import WaveIntersection from "@components/pages/root/intersection/WaveIntersection.astro";
+import RootLayout from "@layouts/RootLayout.astro";
+import prodajaAparata from "../../assets/images/prodaja-aparata.jpg";
+import { dispenserUrl } from "../../config/site";
+import { SALES_PAGE } from "../../utils/services";
+
+// Raskrsnica između kataloga (pojedinačna kupovina) i veleprodaje: ovde nema detalja koji već postoje na tim stranicama
+const dispensers = (await getCollection("dispensers")).sort((a, b) => a.data.price - b.data.price);
+const formatPrice = (price: number) => `${price.toLocaleString("de-DE")} rsd`;
+const minPrice = formatPrice(dispensers[0].data.price);
+
+const description = `Kupite aparat za vodu sa balonom pojedinačno, od ${minPrice}, ili u većoj količini po veleprodajnim uslovima. Garancija 24 meseca, slanje širom Srbije.`;
+---
+
+<RootLayout title="Prodaja aparata za vodu – pojedinačno i veleprodaja | Aqua Aria" metaDescription={description}>
+  <JsonLd slot="head" graph={[serviceSchema({ name: SALES_PAGE.name, description, href: SALES_PAGE.href, area: "Srbija" })]} />
+  <Container className="pt-8 pb-14 md:pt-12">
+    <Breadcrumbs items={[{ label: "Usluge", href: "/usluge/" }, { label: SALES_PAGE.name, href: SALES_PAGE.href }]} />
+    <div class="mt-8 grid gap-8 md:grid-cols-2 md:items-center md:gap-x-12">
+      <div>
+        <h1 class="font-display text-4xl leading-[110%] text-secondary lg:text-6xl">Prodaja aparata za vodu</h1>
+        <p class="mt-4 text-secondary/80 lg:text-lg">
+          Prodajemo stone i samostojeće aparate za hladnu i toplu vodu, za balon od 18.9 litara. Svi imaju garanciju od 24 meseca, a šaljemo ih širom Srbije.
+        </p>
+        <p class="mt-4 text-secondary/80 lg:text-lg">Izaberite kako kupujete: jedan aparat za dom ili kancelariju, ili veću količinu za firmu i dalju prodaju.</p>
+      </div>
+      <Image
+        src={prodajaAparata}
+        alt="Dvoje ljudi razgovara pored aparata za vodu"
+        width={1200}
+        widths={[400, 800, 1200]}
+        sizes="(min-width: 1280px) 600px, (min-width: 768px) 50vw, 100vw"
+        loading="eager"
+        fetchpriority="high"
+        class="aspect-[4/3] w-full rounded-sm object-cover"
+      />
+    </div>
+  </Container>
+
+  <Container className="pb-14 lg:pb-24">
+    <h2 class="sr-only">Kako kupujete</h2>
+    <div class="grid gap-6 md:grid-cols-2">
+      <article class="flex flex-col rounded-sm border-2 border-secondary/10 p-6 lg:p-10">
+        <p class="text-sm font-semibold uppercase text-primary">Za dom i kancelariju</p>
+        <h3 class="mt-2 font-display text-3xl text-secondary md:text-4xl">Kupite aparat</h3>
+        <p class="mt-3 text-secondary/80">Pogledajte modele i izaberite onaj koji vam odgovara.</p>
+        <ul class="mt-6 divide-y divide-secondary/10 border-y border-secondary/10">
+          {
+            dispensers.map(({ data }) => (
+              <li>
+                <a class="flex items-baseline justify-between gap-x-4 py-3 hover:underline" href={dispenserUrl(data.slug)}>
+                  <span>
+                    <span class="font-semibold text-secondary">{data.name}</span>
+                    <span class="block text-sm text-secondary/70">
+                      {data.placement}, {data.type.toLowerCase()}
+                    </span>
+                  </span>
+                  <span class="shrink-0 font-semibold text-secondary">{formatPrice(data.price)}</span>
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+        <div class="mt-auto pt-8">
+          <ButtonLinkPrimary href="/katalog/aparati/" label="Katalog aparata" classNames="sm:w-auto" />
+        </div>
+      </article>
+
+      <article class="flex flex-col rounded-sm bg-secondary p-6 text-white lg:p-10">
+        <p class="text-sm font-semibold uppercase text-primary">Za firme i preprodavce</p>
+        <h3 class="mt-2 font-display text-3xl md:text-4xl">Veleprodaja</h3>
+        <p class="mt-3 text-white/80">Posebni uslovi za veće količine, uz cenu prilagođenu broju aparata.</p>
+        <ul class="mt-6 space-y-3 text-white/80">
+          {
+            ["Distributeri vode i preprodavci", "Firme koje opremaju više kancelarija ili lokala", "Hoteli, klinike, teretane i slični objekti"].map((item) => (
+              <li class="flex gap-x-3">
+                <span aria-hidden="true" class="mt-2 h-2 w-2 shrink-0 rounded-full bg-primary" />
+                {item}
+              </li>
+            ))
+          }
+        </ul>
+        <div class="mt-auto pt-8">
+          <ButtonLinkSecondary href="/veleprodaja-aparata-za-vodu/" label="Veleprodaja" classNames="border-white bg-transparent text-white hover:bg-white hover:text-secondary" />
+        </div>
+      </article>
+    </div>
+
+    <p class="mt-10 text-secondary/80">
+      Ne želite da kupujete? Uz kupovinu vode od nas aparat možete i da <a class="underline underline-offset-4" href="/usluge/najam-aparata-za-vodu/">iznajmite</a>, a održavanje je naše.
+    </p>
+    <p class="mt-3 text-secondary/80">
+      Već imate aparat? U Zrenjaninu i okolini radimo <a class="underline underline-offset-4" href="/usluge/servis-aparata-za-vodu/">servis</a> i <a
+        class="underline underline-offset-4"
+        href="/usluge/sanitacija-aparata-za-vodu/">sanitaciju aparata</a
+      >, a stari aparat možemo i da <a class="underline underline-offset-4" href="/usluge/otkup-aparata-za-vodu/">otkupimo</a>.
+    </p>
+  </Container>
+  <WaveIntersection />
+  <CallToAction />
+</RootLayout>

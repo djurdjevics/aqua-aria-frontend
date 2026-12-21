@@ -8,27 +8,8 @@ import CatalogHeader from "@components/pages/catalog/CatalogHeader.astro";
 import Dispensers from "@components/pages/catalog/Dispensers.astro";
 import CallToAction from "@components/CallToAction.astro";
 import WaveIntersection from "@components/pages/root/intersection/WaveIntersection.astro";
-import { dispenserUrl } from "../../../config/site";
 
 const dispensers = await getCollection("dispensers");
-
-const mainSpecLabels = { dimensions: "Dimenzije", weight: "Težina", volume: "Balon" };
-
-// Redovi tabele se prave iz podataka o proizvodima, pa se menjaju zajedno sa njima
-const rows = [
-  { label: "Postavljanje", values: dispensers.map(({ data }) => data.placement) },
-  { label: "Vrsta hlađenja", values: dispensers.map(({ data }) => data.type) },
-  ...dispensers[0].data.otherSpecs.map(({ category }) => ({
-    label: category,
-    values: dispensers.map(({ data }) => data.otherSpecs.find((spec) => spec.category === category)?.value ?? "–"),
-  })),
-  ...dispensers[0].data.mainSpecs.map(({ category }) => ({
-    label: mainSpecLabels[category],
-    values: dispensers.map(({ data }) => data.mainSpecs.find((spec) => spec.category === category)?.value ?? "–"),
-  })),
-  { label: "Garancija", values: dispensers.map(() => "24 meseca") },
-  { label: "Cena", values: dispensers.map(({ data }) => `${data.price.toLocaleString("de-DE")} rsd`) },
-];
 
 const faqs = [
   {
@@ -40,6 +21,11 @@ const faqs = [
     question: "Koji aparat da izaberem za kancelariju?",
     answer:
       "Za manju kancelariju dovoljan je stoni Harmony White. Ako aparat koristi više ljudi, preporučujemo samostojeći Glacier White ili Glacier Silver, jer brže hlade i daju više hladne vode.",
+  },
+  {
+    question: "Da li aparat može da se iznajmi?",
+    answer:
+      "Da, uz kupovinu vode od nas: najmanje 3 balona mesečno za termoelektrični i 4 za kompresorski aparat. Održavanje je naše, a aparat možete i da kupite kad god poželite.",
   },
   { question: "Da li aparate šaljete van Zrenjanina?", answer: "Da, aparate šaljemo širom Srbije." },
   {
@@ -70,34 +56,7 @@ const faqs = [
   </Container>
 
   <Container className="pb-14 lg:pb-24">
-    <h2 class="font-display text-3xl text-secondary md:text-5xl">Uporedite aparate</h2>
-    <div class="mt-6 overflow-x-auto" tabindex="0" role="region" aria-label="Uporedna tabela aparata">
-      <table class="w-full min-w-[600px] text-left text-secondary">
-        <thead>
-          <tr class="border-b-2 border-secondary">
-            <th scope="col" class="py-3 pr-4">Karakteristika</th>
-            {
-              dispensers.map(({ data }) => (
-                <th scope="col" class="py-3 pr-4">
-                  <a class="underline underline-offset-4" href={dispenserUrl(data.slug)}>{data.name}</a>
-                </th>
-              ))
-            }
-          </tr>
-        </thead>
-        <tbody>
-          {
-            rows.map(({ label, values }) => (
-              <tr class="border-b border-secondary/10">
-                <th scope="row" class="py-3 pr-4 font-normal text-secondary/80">{label}</th>
-                {values.map((value) => <td class="py-3 pr-4">{value}</td>)}
-              </tr>
-            ))
-          }
-        </tbody>
-      </table>
-    </div>
-    <div class="mt-14 grid gap-6 md:grid-cols-2">
+    <div class="grid gap-6 md:grid-cols-2">
       <div class="rounded-sm border-2 border-secondary/10 p-6">
         <h2 class="font-display text-2xl text-secondary">Kupujete veću količinu?</h2>
         <p class="mt-3 text-secondary/80">

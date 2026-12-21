@@ -2,6 +2,7 @@
 export const SERVICE_TYPES = [
   "Dostava vode",
   "Kupovina aparata",
+  "Najam aparata",
   "Servis aparata",
   "Sanitacija aparata",
   "Otkup aparata",

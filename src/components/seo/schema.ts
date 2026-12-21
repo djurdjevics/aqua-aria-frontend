@@ -23,7 +23,7 @@ export const businessSchema = {
     { "@type": "City", name: "Zrenjanin" },
     { "@type": "Country", name: "Srbija" },
   ],
-  sameAs: [SITE.facebook],
+  sameAs: [SITE.facebook, SITE.instagram],
 };
 
 export const breadcrumbSchema = (items: { label: string; href: string }[]) => ({
