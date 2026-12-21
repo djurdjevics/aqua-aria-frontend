@@ -10,7 +10,9 @@ import tailwindcss from "@tailwindcss/vite";
 export default defineConfig({
   site: "https://aquaaria.rs",
   trailingSlash: "always",
-  adapter: netlify(),
+  adapter: netlify({
+    devFeatures: { images: true, environmentVariables: false, edgeFunctions: false },
+  }),
   integrations: [sitemap()],
   redirects: {
     // Stara adresa mape sajta, prijavljena u Search Console
