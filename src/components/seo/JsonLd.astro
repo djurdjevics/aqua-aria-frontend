@@ -1,0 +1,11 @@
+---
+interface Props {
+  graph: object[];
+}
+
+const { graph } = Astro.props;
+// "<" se kodira da tekst iz podataka ne bi mogao da zatvori script tag
+const json = JSON.stringify({ "@context": "https://schema.org", "@graph": graph }).replace(/</g, "\\u003c");
+---
+
+<script is:inline type="application/ld+json" set:html={json} />

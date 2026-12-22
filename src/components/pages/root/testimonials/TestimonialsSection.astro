@@ -28,7 +28,7 @@ const testimonialsCollection = await getCollection("testimonails");
         testimonialsCollection.map((t) => (
           <Image
             src={t.data.avatar}
-            alt={t.data.fullName}
+            alt=""
             class={cn(
               "avatar w-8 h-8 lg:w-12 lg:h-12 rounded-full opacity-100 scale-130 transition-all duration-500",
               t.data.id === 1 ? "opacity-100 scale-130" : "opacity-50 scale-100"

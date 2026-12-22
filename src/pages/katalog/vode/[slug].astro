@@ -1,0 +1,77 @@
+---
+import { getCollection } from "astro:content";
+import { Image } from "astro:assets";
+import Breadcrumbs from "@components/Breadcrumbs.astro";
+import ButtonLinkPrimary from "@components/ButtonLinkPrimary.astro";
+import CallToAction from "@components/CallToAction.astro";
+import Container from "@components/Container.astro";
+import WaterComposition from "@components/pages/catalog/WaterComposition.astro";
+import WaveIntersection from "@components/pages/root/intersection/WaveIntersection.astro";
+import RootLayout from "@layouts/RootLayout.astro";
+import { SITE, waterUrl } from "../../../config/site";
+
+export async function getStaticPaths() {
+  const waters = await getCollection("waters");
+  return waters.map((water) => ({
+    params: { slug: water.data.slug },
+    props: { water, others: waters.filter(({ data }) => data.slug !== water.data.slug) },
+  }));
+}
+
+const {
+  water: { data },
+  others,
+} = Astro.props;
+---
+
+<RootLayout title={data.metaTitle} metaDescription={data.metaDescription}>
+  <Container className="pt-8 pb-14 md:pt-12 lg:pb-24">
+    <Breadcrumbs
+      items={[
+        { label: "Katalog", href: "/katalog/" },
+        { label: "Vode", href: "/katalog/vode/" },
+        { label: data.name, href: waterUrl(data.slug) },
+      ]}
+    />
+    <div class="mt-8 grid gap-8 md:grid-cols-2 md:gap-x-12">
+      <Image
+        src={data.image}
+        alt={data.imageAlt}
+        widths={[400, 750]}
+        width={750}
+        sizes="(min-width: 1280px) 600px, (min-width: 768px) 50vw, 100vw"
+        loading="eager"
+        fetchpriority="high"
+        class="aspect-square w-full rounded-sm object-cover"
+      />
+      <div>
+        <h1 class="font-display text-4xl leading-[110%] text-secondary lg:text-6xl">{data.heading}</h1>
+        <p class="mt-4 text-secondary/80 lg:text-lg">{data.description}</p>
+        {data.details.map((paragraph) => <p class="mt-4 text-secondary/80 lg:text-lg">{paragraph}</p>)}
+        <h2 class="mt-8 font-display text-2xl text-secondary lg:text-3xl">Sastav vode</h2>
+        <WaterComposition composition={data.composition} class="text-secondary/80" />
+      </div>
+    </div>
+    <div class="mt-14 grid gap-8 md:grid-cols-2 md:gap-x-12">
+      <div>
+        <h2 class="font-display text-3xl text-secondary md:text-4xl">Dostava u Zrenjaninu i okolini</h2>
+        <p class="mt-4 text-secondary/80">
+          Vodu donosimo na vašu adresu u Zrenjaninu svakog dana, a u okolnim mestima po dogovoru. Za cenu i termin
+          <a class="underline underline-offset-4" href={SITE.phones[0].href}>pozovite {SITE.phones[0].label}</a>
+          ili pošaljite poruku. Pročitajte i kako radi
+          <a class="underline underline-offset-4" href="/usluge/dostava-vode-zrenjanin/">dostava vode u Zrenjaninu</a>.
+        </p>
+        <ButtonLinkPrimary href="/kontakt/?tema=Dostava%20vode" label="Poručite vodu" classNames="mt-6 sm:w-auto" />
+      </div>
+      <div>
+        <h2 class="font-display text-3xl text-secondary md:text-4xl">Pogledajte i</h2>
+        <ul class="mt-4 space-y-2">
+          {others.map(({ data: other }) => <li><a class="underline underline-offset-4" href={waterUrl(other.slug)}>{other.heading}</a></li>)}
+          <li><a class="underline underline-offset-4" href="/katalog/aparati/">Aparati za vodu sa balonom</a></li>
+        </ul>
+      </div>
+    </div>
+  </Container>
+  <WaveIntersection />
+  <CallToAction />
+</RootLayout>

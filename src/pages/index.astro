@@ -1,5 +1,7 @@
 ---
 import RootLayout from "../layouts/RootLayout.astro";
+import JsonLd from "@components/seo/JsonLd.astro";
+import { businessSchema } from "@components/seo/schema";
 import HeroSection from "@components/pages/root/hero/HeroSection.astro";
 import DispenserSection from "@components/pages/root/dispenser/DispenserSection.astro";
 import OurMissionSection from "@components/pages/root/our-mission/OurMissionSection.astro";
@@ -11,7 +13,8 @@ import CallToAction from "../components/CallToAction.astro";
 import WaveIntersection from "@components/pages/root/intersection/WaveIntersection.astro";
 ---
 
-<RootLayout title="Aqua Aria | Početna">
+<RootLayout title="Aqua Aria – voda i aparati za vodu, Zrenjanin" metaDescription="Prodaja i dostava vode u balonima u Zrenjaninu svakog dana i u okolini po dogovoru. Prodaja aparata za vodu širom Srbije, servis i sanitacija.">
+  <JsonLd slot="head" graph={[businessSchema]} />
   <HeroSection />
   <WaveIntersection />
   <DispenserSection />

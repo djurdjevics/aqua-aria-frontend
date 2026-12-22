@@ -1,0 +1,37 @@
+---
+import { getCollection } from "astro:content";
+import Breadcrumbs from "@components/Breadcrumbs.astro";
+import Container from "@components/Container.astro";
+import RootLayout from "@layouts/RootLayout.astro";
+import CatalogHeader from "@components/pages/catalog/CatalogHeader.astro";
+import Waters from "@components/pages/catalog/Waters.astro";
+import CallToAction from "@components/CallToAction.astro";
+import WaveIntersection from "@components/pages/root/intersection/WaveIntersection.astro";
+
+const waters = await getCollection("waters");
+---
+
+<RootLayout
+  title="Voda za aparate u balonima 18.9L, Zrenjanin | Aqua Aria"
+  metaDescription="Voda za aparate u balonima od 18.9L: Golijska Ledena i Kremanska voda. Dostava svakog dana u Zrenjaninu, u okolini po dogovoru. Pozovite nas!"
+>
+  <Container className="pt-8 pb-14 md:pt-12 lg:pb-24">
+    <Breadcrumbs items={[{ label: "Katalog", href: "/katalog/" }, { label: "Vode", href: "/katalog/vode/" }]} />
+    <div class="mt-10">
+      <CatalogHeader title="Voda za aparate" active="vode" />
+    </div>
+    <p class="mx-auto mb-12 max-w-3xl text-center text-secondary/80 lg:text-lg">
+      U ponudi imamo dve prirodne vode u balonima od 18.9 litara za aparate: Golijsku Ledenu i Kremansku. Uporedite njihov sastav i izaberite onu koja vam
+      odgovara, a mi je <a class="underline underline-offset-4" href="/usluge/dostava-vode-zrenjanin/">dostavljamo u Zrenjaninu i okolini</a>.
+    </p>
+    <Waters waters={waters} />
+    <div class="mt-14 rounded-sm border-2 border-secondary/10 p-6">
+      <h2 class="font-display text-2xl text-secondary">Nemate aparat?</h2>
+      <p class="mt-3 text-secondary/80">
+        Pogledajte <a class="underline underline-offset-4" href="/katalog/aparati/">aparate za vodu</a> sa hlađenjem i grejanjem, od 7.700 rsd.
+      </p>
+    </div>
+  </Container>
+  <WaveIntersection />
+  <CallToAction />
+</RootLayout>

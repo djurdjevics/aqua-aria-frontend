@@ -1,0 +1,19 @@
+---
+interface Props {
+  composition: { substance: string; amount: string }[];
+  class?: string;
+}
+
+const { composition, class: className } = Astro.props;
+---
+
+<dl class={className}>
+  {
+    composition.map(({ substance, amount }) => (
+      <div class="mt-4 flex items-center justify-between border-b border-current/40 text-sm lg:text-base">
+        <dt>{substance}</dt>
+        <dd>{amount}</dd>
+      </div>
+    ))
+  }
+</dl>

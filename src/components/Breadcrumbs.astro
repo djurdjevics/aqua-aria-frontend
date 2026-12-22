@@ -1,0 +1,29 @@
+---
+import JsonLd from "./seo/JsonLd.astro";
+import { breadcrumbSchema } from "./seo/schema";
+
+interface Props {
+  /** Putanja bez početne strane; poslednja stavka je trenutna stranica */
+  items: { label: string; href: string }[];
+}
+
+const items = [{ label: "Početna", href: "/" }, ...Astro.props.items];
+---
+
+<nav aria-label="Putanja">
+  <ol class="flex items-center gap-x-4 gap-y-2 text-xs flex-wrap uppercase">
+    {
+      items.map(({ label, href }, index) =>
+        index === items.length - 1 ? (
+          <li class="font-bold" aria-current="page">{label}</li>
+        ) : (
+          <li class="flex gap-x-4">
+            <a href={href}>{label}</a>
+            <span aria-hidden="true">/</span>
+          </li>
+        )
+      )
+    }
+  </ol>
+</nav>
+<JsonLd graph={[breadcrumbSchema(items)]} />

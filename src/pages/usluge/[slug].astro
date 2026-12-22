@@ -1,0 +1,13 @@
+---
+import { getCollection } from "astro:content";
+import ServiceDetail from "@components/pages/services/ServiceDetail.astro";
+
+export async function getStaticPaths() {
+  const services = await getCollection("services", ({ data }) => !data.path);
+  return services.map((service) => ({ params: { slug: service.data.slug }, props: { service } }));
+}
+
+const { service } = Astro.props;
+---
+
+<ServiceDetail service={service} />

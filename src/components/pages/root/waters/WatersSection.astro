@@ -3,6 +3,7 @@ import ButtonLinkPrimary from "@components/ButtonLinkPrimary.astro";
 import { Image } from "astro:assets";
 import { getCollection } from "astro:content";
 import "../../../../styles/embla.css";
+import { waterUrl } from "../../../../config/site";
 
 const watersCollection = await getCollection("waters");
 ---
@@ -23,7 +24,7 @@ const watersCollection = await getCollection("waters");
               <div class="relative rounded-sm overflow-hidden w-full h-80 md:h-[420px] md:w-1/2">
                 <Image
                   src={water.data.image}
-                  alt={water.data.name}
+                  alt={water.data.imageAlt}
                   class="w-full h-full object-cover"
                 />
                 <div class="absolute inset-0 bg-gradient-to-br from-white to-transparent" />
@@ -31,9 +32,9 @@ const watersCollection = await getCollection("waters");
 
               <div class="flex flex-col justify-between items-start md:h-full px-2 py-6 md:w-1/2">
                 <div>
-                  <h2 class="font-display text-secondary text-4xl md:text-6xl lg:text-7xl mb-2">
+                  <h3 class="font-display text-secondary text-4xl md:text-6xl lg:text-7xl mb-2">
                     {water.data.name}
-                  </h2>
+                  </h3>
                   <p class="text-secondary/80 mt-6 text-sm md:text-base">
                     {water.data.description}
                   </p>
@@ -58,8 +59,8 @@ const watersCollection = await getCollection("waters");
                   </div>
                 </div>
                 <ButtonLinkPrimary
-                  href={"/katalog?q=vode"}
-                  label="Katalog"
+                  href={waterUrl(water.data.slug)}
+                  label="Saznaj više"
                   classNames="w-auto mt-6"
                 />
               </div>
@@ -68,7 +69,7 @@ const watersCollection = await getCollection("waters");
         }
       </div>
     </div>
-    <button class="embla__button embla__button--prev embla__button--desktop">
+    <button class="embla__button embla__button--prev embla__button--desktop" aria-label="Prethodna voda">
       <svg
         width="86"
         height="73"
@@ -90,7 +91,7 @@ const watersCollection = await getCollection("waters");
           fill="white"></path>
       </svg>
     </button>
-    <button class="embla__button embla__button--next embla__button--desktop">
+    <button class="embla__button embla__button--next embla__button--desktop" aria-label="Sledeća voda">
       <svg
         width="86"
         height="73"

@@ -6,12 +6,16 @@
     "dev": "astro dev",
     "build": "astro build",
     "preview": "astro preview",
-    "astro": "astro"
+    "astro": "astro",
+    "seo-check": "node scripts/seo-check.mjs"
   },
   "dependencies": {
-    "@astrojs/netlify": "^6.2.1",
-    "@tailwindcss/vite": "^4.0.9",
-    "astro": "^5.3.1",
+    "@astrojs/netlify": "^8.3.0",
+    "@astrojs/sitemap": "^3.7.8",
+    "@fontsource-variable/inter": "^5.3.2",
+    "@fontsource-variable/reem-kufi": "^5.3.1",
+    "@tailwindcss/vite": "^4.3.5",
+    "astro": "^7.5.3",
     "class-variance-authority": "^0.7.1",
     "clsx": "^2.1.1",
     "embla-carousel": "^8.5.2",
@@ -23,6 +27,23 @@
     "resend": "^4.1.2",
     "split-type": "^0.3.4",
     "tailwind-merge": "^3.0.2",
-    "tailwindcss": "^4.0.17"
+    "tailwindcss": "^4.3.5"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.12",
+    "typescript": "^5.9.3"
+  },
+  "overrides": {
+    "tar": "^8.1.12",
+    "@vercel/nft": "^1.11.23",
+    "minimatch@>=7.0.0 <11.0.8": "^11.0.21",
+    "svgo": {
+      "css-select": "^7.0.0",
+      "css-what": "^8.1.0"
+    }
+  },
+  "allowScripts": {
+    "esbuild@0.28.1": true,
+    "fsevents": false
   }
 }

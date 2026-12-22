@@ -1,0 +1,107 @@
+---
+import type { CollectionEntry } from "astro:content";
+import { Image } from "astro:assets";
+import Breadcrumbs from "@components/Breadcrumbs.astro";
+import ButtonLinkPrimary from "@components/ButtonLinkPrimary.astro";
+import CallToAction from "@components/CallToAction.astro";
+import ContactDetails from "@components/ContactDetails.astro";
+import Container from "@components/Container.astro";
+import Faq from "@components/Faq.astro";
+import JsonLd from "@components/seo/JsonLd.astro";
+import { serviceSchema } from "@components/seo/schema";
+import WaveIntersection from "@components/pages/root/intersection/WaveIntersection.astro";
+import RootLayout from "@layouts/RootLayout.astro";
+import { SERVICE_TYPES } from "../../../config/contact";
+import { cn } from "../../../utils/cn";
+import { servicePath } from "../../../utils/services";
+
+interface Props {
+  service: CollectionEntry<"services">;
+  /** Stranice između "Usluge" i ove stranice u putanji */
+  parents?: { label: string; href: string }[];
+}
+
+const { service, parents = [] } = Astro.props;
+const { data } = service;
+const href = servicePath(service);
+// "Prodaja i dostava vode" -> tema "Dostava vode"
+const topic = SERVICE_TYPES.find((type) => data.name.toLowerCase().includes(type.toLowerCase()));
+const contactHref = topic ? `/kontakt/?tema=${encodeURIComponent(topic)}` : "/kontakt/";
+---
+
+<RootLayout title={data.metaTitle} metaDescription={data.metaDescription}>
+  <JsonLd
+    slot="head"
+    graph={[serviceSchema({ name: data.name, description: data.metaDescription, href, area: data.slug.startsWith("veleprodaja") ? "Srbija" : "Zrenjanin" })]}
+  />
+  <Container className="pt-8 pb-14 md:pt-12">
+    <Breadcrumbs items={[{ label: "Usluge", href: "/usluge/" }, ...parents, { label: data.name, href }]} />
+    <div class="mt-8 grid gap-8 md:grid-cols-2 md:items-center md:gap-x-12">
+      <div>
+        <h1 class="font-display text-4xl leading-[110%] text-secondary lg:text-6xl">{data.heading}</h1>
+        {data.intro.map((paragraph) => <p class="mt-4 text-secondary/80 lg:text-lg">{paragraph}</p>)}
+        <ButtonLinkPrimary href={contactHref} label="Pošaljite upit" classNames="mt-8 sm:w-auto" />
+      </div>
+      <Image
+        src={data.image}
+        alt={data.imageAlt}
+        width={1200}
+        widths={[400, 800, 1200]}
+        sizes="(min-width: 1280px) 600px, (min-width: 768px) 50vw, 100vw"
+        loading="eager"
+        fetchpriority="high"
+        class={cn("aspect-[4/3] w-full rounded-sm", data.imageContain ? "object-contain" : "object-cover")}
+      />
+    </div>
+  </Container>
+
+  <section class="bg-secondary py-14 lg:py-20">
+    <div class="mx-auto grid max-w-7xl gap-12 px-4 md:grid-cols-2">
+      <div>
+        <h2 class="font-display text-3xl text-white md:text-5xl">{data.includedTitle}</h2>
+        <ul class="mt-6 space-y-3 text-white/80">
+          {
+            data.included.map((item) => (
+              <li class="flex gap-x-3">
+                <span aria-hidden="true" class="mt-2 h-2 w-2 shrink-0 rounded-full bg-primary" />
+                {item}
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+      <div>
+        <h2 class="font-display text-3xl text-white md:text-5xl">Kako funkcioniše</h2>
+        <ol class="mt-6 space-y-6">
+          {
+            data.steps.map(({ title, text }, index) => (
+              <li class="flex gap-x-4">
+                <span aria-hidden="true" class="font-display text-4xl leading-none text-primary">
+                  {index + 1}
+                </span>
+                <div>
+                  <h3 class="font-semibold text-white">{title}</h3>
+                  <p class="mt-1 text-white/80">{text}</p>
+                </div>
+              </li>
+            ))
+          }
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <div class="mx-auto grid max-w-7xl gap-12 px-4 py-14 lg:grid-cols-[2fr_1fr] lg:py-20">
+    <Faq faqs={data.faqs} />
+    <aside class="h-max rounded-sm border-2 border-secondary/10 p-6">
+      <h2 class="mb-6 font-display text-2xl text-secondary">Kontakt i radno vreme</h2>
+      <ContactDetails />
+      <h2 class="mt-8 font-display text-2xl text-secondary">Pogledajte i</h2>
+      <ul class="mt-3 space-y-2">
+        {data.related.map(({ label, href }) => <li><a class="underline underline-offset-4" href={href}>{label}</a></li>)}
+      </ul>
+    </aside>
+  </div>
+  <WaveIntersection />
+  <CallToAction />
+</RootLayout>

@@ -1,54 +1,48 @@
 [
   {
     "id": 1,
-    "name": "Ledena voda",
+    "slug": "golijska-ledena-voda",
+    "name": "Golijska Ledena",
+    "heading": "Golijska Ledena voda u balonu od 18.9L",
+    "metaTitle": "Golijska Ledena voda 18.9L – dostava Zrenjanin | Aqua Aria",
+    "metaDescription": "Golijska Ledena voda sa izvora Vučje u balonu od 18.9L. Pogledajte sastav i poručite dostavu u Zrenjaninu svakog dana, u okolini po dogovoru.",
     "image": "./golijska-ledena.jpg",
+    "imageAlt": "Balon Golijske Ledene vode od 18.9 litara",
     "volume": "18.9L",
     "pricePerBalloon": 450.0,
-    "description": "Golijska Ledena sa izvora Vučje, kristalno čista, izvire sa dubine od 130 metara, na nadmorskoj visini od 1080 metara, ispod vrha Bozac, okruženog netaknutom prirodom planine Golija.",
+    "description": "Golijska Ledena je negazirana voda sa izvora Vučje. Izvire sa dubine od 130 metara, na nadmorskoj visini od 1080 metara, ispod vrha Bozac, okruženog netaknutom prirodom planine Golija.",
+    "details": [
+      "Golijska Ledena je prirodna izvorska voda sa niskim sadržajem natrijuma i pH vrednošću 7.45. Možete je koristiti za svakodnevno piće, kafu i čaj.",
+      "Pakovana je u balon od 18.9 litara, koji odgovara svim aparatima za vodu iz naše ponude."
+    ],
     "composition": [
-      {
-        "substance": "Kalcijum (Ca)",
-        "amount": "20.44"
-      },
-      {
-        "substance": "Magnezijum (Mg)",
-        "amount": "3.64"
-      },
-      {
-        "substance": "Natrijum (Na)",
-        "amount": "0.79"
-      },
-      {
-        "substance": "pH vrednost",
-        "amount": "7.45"
-      }
+      { "substance": "Kalcijum (Ca)", "amount": "20.44" },
+      { "substance": "Magnezijum (Mg)", "amount": "3.64" },
+      { "substance": "Natrijum (Na)", "amount": "0.79" },
+      { "substance": "pH vrednost", "amount": "7.45" }
     ]
   },
   {
     "id": 2,
+    "slug": "kremanska-voda",
     "name": "Kremanska voda",
+    "heading": "Kremanska voda u balonu od 18.9L",
+    "metaTitle": "Kremanska voda 18.9L – dostava Zrenjanin | Aqua Aria",
+    "metaDescription": "Kremanska voda, pH 9.2+, u balonu od 18.9L za aparate. Pogledajte sastav i poručite dostavu u Zrenjaninu svakog dana, u okolini po dogovoru.",
     "image": "./kremanska.jpg",
+    "imageAlt": "Sipanje Kremanske vode iz flaše u čašu",
     "volume": "18.9L",
     "pricePerBalloon": 450.0,
-    "description": "Kremanska voda izvire na 822 metra nadmorske visine u netaknutoj prirodi u blizini Nacionalni park Tara, zadržava svoj prirodni sastav i čistoću, a zahvaljujući pH vrednosti 9.2+, visokom sadržaju magnezijuma i niskom nivou natrijuma predstavlja idealan izbor za zdravu i balansiranu hidrataciju.",
+    "description": "Kremanska voda izvire na 822 metra nadmorske visine, u prirodi u blizini Nacionalnog parka Tara. Izdvaja je visoka pH vrednost od 9.2+ i visok sadržaj magnezijuma.",
+    "details": [
+      "Kremanska je visoko alkalna voda, sa pH vrednošću 9.2+. Sadrži znatno više magnezijuma od Golijske Ledene, što možete uporediti u tabeli sastava.",
+      "Pakovana je u balon od 18.9 litara, koji odgovara svim aparatima za vodu iz naše ponude."
+    ],
     "composition": [
-      {
-        "substance": "Kalcijum (Ca)",
-        "amount": "5.6"
-      },
-      {
-        "substance": "Magnezijum (Mg)",
-        "amount": "63.0"
-      },
-      {
-        "substance": "Natrijum (Na)",
-        "amount": "17.8"
-      },
-      {
-        "substance": "pH vrednost",
-        "amount": "9.2+"
-      }
+      { "substance": "Kalcijum (Ca)", "amount": "5.6" },
+      { "substance": "Magnezijum (Mg)", "amount": "63.0" },
+      { "substance": "Natrijum (Na)", "amount": "17.8" },
+      { "substance": "pH vrednost", "amount": "9.2+" }
     ]
   }
 ]

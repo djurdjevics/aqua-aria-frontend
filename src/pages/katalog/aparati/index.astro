@@ -1,0 +1,54 @@
+---
+import { getCollection } from "astro:content";
+import Breadcrumbs from "@components/Breadcrumbs.astro";
+import Container from "@components/Container.astro";
+import RootLayout from "@layouts/RootLayout.astro";
+import CatalogHeader from "@components/pages/catalog/CatalogHeader.astro";
+import Dispensers from "@components/pages/catalog/Dispensers.astro";
+import CallToAction from "@components/CallToAction.astro";
+import WaveIntersection from "@components/pages/root/intersection/WaveIntersection.astro";
+
+const dispensers = await getCollection("dispensers");
+---
+
+<RootLayout
+  title="Aparati za vodu Zrenjanin – modeli i cene | Aqua Aria"
+  metaDescription="Aparati za vodu sa balonom: stoni i samostojeći modeli sa hladnom i toplom vodom, od 7.700 rsd. Garancija 24 meseca, slanje širom Srbije."
+>
+  <Container className="pt-8 pb-14 md:pt-12 lg:pb-24">
+    <Breadcrumbs items={[{ label: "Katalog", href: "/katalog/" }, { label: "Aparati", href: "/katalog/aparati/" }]} />
+    <div class="mt-10">
+      <CatalogHeader title="Aparati za vodu" active="aparati" />
+    </div>
+    <p class="mx-auto mb-12 max-w-3xl text-center text-secondary/80 lg:text-lg">
+      Aqua Aria iz Zrenjanina prodaje aparate za hladnu i toplu vodu, za balon od 18.9 litara. Birajte između stonog modela za dom i manju kancelariju i
+      samostojećih modela za veću potrošnju. Svi imaju garanciju od 24 meseca, a šaljemo ih širom Srbije.
+    </p>
+    <Dispensers dispensers={dispensers} />
+  </Container>
+
+  <Container className="pb-14 lg:pb-24">
+    <div class="grid gap-6 md:grid-cols-2">
+      <div class="rounded-sm border-2 border-secondary/10 p-6">
+        <h2 class="font-display text-2xl text-secondary">Kupujete veću količinu?</h2>
+        <p class="mt-3 text-secondary/80">
+          Za distributere, preprodavce i firme koje opremaju više prostora nudimo posebne uslove. Pogledajte <a
+            class="underline underline-offset-4"
+            href="/veleprodaja-aparata-za-vodu/">veleprodaju aparata za vodu</a
+          >.
+        </p>
+      </div>
+      <div class="rounded-sm border-2 border-secondary/10 p-6">
+        <h2 class="font-display text-2xl text-secondary">Već imate aparat?</h2>
+        <p class="mt-3 text-secondary/80">
+          U Zrenjaninu i okolini radimo <a class="underline underline-offset-4" href="/usluge/servis-aparata-za-vodu/">servis</a> i <a
+            class="underline underline-offset-4"
+            href="/usluge/sanitacija-aparata-za-vodu/">sanitaciju aparata</a
+          >, a stari aparat možemo i da <a class="underline underline-offset-4" href="/usluge/otkup-aparata-za-vodu/">otkupimo</a>.
+        </p>
+      </div>
+    </div>
+  </Container>
+  <WaveIntersection />
+  <CallToAction />
+</RootLayout>
