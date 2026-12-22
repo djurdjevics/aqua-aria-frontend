@@ -7,10 +7,10 @@ import { SITE } from "../config/site";
   data-ga-id={SITE.gaId}
   role="region"
   aria-labelledby="cookie-title"
-  class="hidden fixed inset-x-4 bottom-4 z-40 mx-auto max-w-4xl rounded-sm bg-white p-5 shadow-[0_4px_32px_rgb(26_38_47/0.22)] md:bottom-6 md:py-6 md:pl-6 md:pr-12"
+  class="hidden translate-y-6 opacity-0 transition duration-300 ease-out motion-reduce:transition-none fixed inset-x-4 bottom-4 z-40 mx-auto max-w-4xl rounded-sm bg-white p-6 shadow-[0_4px_32px_rgb(26_38_47/0.22)] md:bottom-6 md:py-8 md:pl-8 md:pr-14"
 >
-  <div class="flex flex-col gap-x-10 gap-y-4 md:flex-row md:items-center md:justify-between">
-    <div class="flex gap-x-2.5 pr-8 md:pr-0">
+  <div class="flex flex-col gap-x-12 gap-y-6 md:flex-row md:items-center md:justify-between">
+    <div class="flex gap-x-3 pr-8 md:pr-0">
       <svg
         class="mt-0.5 h-5 w-5 shrink-0 text-secondary"
         viewBox="0 0 24 24"
@@ -25,13 +25,59 @@ import { SITE } from "../config/site";
         <path d="M8.5 8.5v.01M16 15.5v.01M12 12v.01M11 17v.01M7 14v.01"></path>
       </svg>
       <div>
-        <p id="cookie-title" class="font-semibold text-secondary">Koristimo kolačiće da poboljšamo sajt</p>
-        <p class="mt-1 text-[13px] leading-snug text-balance text-secondary/80">
-          Google Analytics nam pokazuje koje se stranice koriste. Uključujemo ga samo ako prihvatite.
+        <p id="cookie-title" class="font-semibold text-secondary">Ovaj sajt koristi kolačiće</p>
+        <p class="mt-2 text-[13px] leading-relaxed text-balance text-secondary/80">
+          Kolačiće koristimo kako bismo unapredili vaše iskustvo na sajtu. Uključujemo ih samo uz vaš
+          pristanak, a izbor možete promeniti u svakom trenutku pomoću „Podešavanja kolačića” na dnu stranice.
         </p>
+        <details class="group mt-3 text-[13px] leading-relaxed text-secondary/80">
+          <summary class="cursor-pointer font-semibold text-secondary underline">Detaljnije o obradi podataka</summary>
+          <dl class="mt-3 max-h-[35vh] space-y-2 overflow-y-auto pr-2">
+            <div>
+              <dt class="inline font-semibold text-secondary">Rukovalac:</dt>
+              <dd class="inline">
+                {SITE.name}, {SITE.address.street}, {SITE.address.city},
+                <a class="underline" href={`mailto:${SITE.email}`}>{SITE.email}</a>
+              </dd>
+            </div>
+            <div>
+              <dt class="inline font-semibold text-secondary">Svrha i osnov:</dt>
+              <dd class="inline">statistika posećenosti sajta, na osnovu vašeg pristanka.</dd>
+            </div>
+            <div>
+              <dt class="inline font-semibold text-secondary">Podaci:</dt>
+              <dd class="inline">
+                nasumični identifikator pregledača, posećene stranice i vreme posete, klikovi na broj telefona, poslata
+                kontakt poruka (bez sadržaja), vrsta uređaja i pregledača, približna lokacija (grad).
+              </dd>
+            </div>
+            <div>
+              <dt class="inline font-semibold text-secondary">Kolačići:</dt>
+              <dd class="inline">_ga i _ga_*, ističu posle 2 godine. Vaš izbor pamtimo u pregledaču, bez kolačića.</dd>
+            </div>
+            <div>
+              <dt class="inline font-semibold text-secondary">Primalac:</dt>
+              <dd class="inline">
+                Google (Google Ireland Ltd. i Google LLC) kao obrađivač. Podaci se mogu preneti u SAD, koje možda ne
+                pružaju isti nivo zaštite kao Srbija; prihvatanjem pristajete i na ovaj prenos.
+              </dd>
+            </div>
+            <div>
+              <dt class="inline font-semibold text-secondary">Čuvanje:</dt>
+              <dd class="inline">statistiku u Google Analytics čuvamo najduže 14 meseci.</dd>
+            </div>
+            <div>
+              <dt class="inline font-semibold text-secondary">Vaša prava:</dt>
+              <dd class="inline">
+                pristup, ispravka, brisanje, ograničenje obrade, prigovor i povlačenje pristanka (ne utiče na obradu pre
+                povlačenja). Možete podneti pritužbu Povereniku za informacije od javnog značaja i zaštitu podataka o
+                ličnosti.
+              </dd>
+            </div>
+          </dl>
+        </details>
       </div>
     </div>
-    {/* Dugmad prate izgled ButtonLinkPrimary i ButtonLinkSecondary */}
     <div class="grid shrink-0 grid-cols-2 gap-x-3">
       <button
         type="button"
@@ -63,7 +109,6 @@ import { SITE } from "../config/site";
   const KEY = "analytics-consent";
   const banner = document.getElementById("cookie-banner")!;
   const gaId = banner.dataset.gaId!;
-  // Merimo samo pravi sajt, ne lokalni razvoj ni probne verzije
   const isLive = location.hostname === "aquaaria.rs";
   const w = window as any;
 
@@ -98,9 +143,39 @@ import { SITE } from "../config/site";
     document.head.append(script);
   }
 
+  // GA postavlja kolačiće na domen sajta; pri odbijanju brišemo i one ostale od ranijeg pristanka
+  function deleteAnalyticsCookies() {
+    document.cookie.split(";").forEach((cookie) => {
+      const name = cookie.split("=")[0].trim();
+      if (!name.startsWith("_ga")) return;
+      for (const domain of ["", `; domain=${location.hostname}`, `; domain=.${location.hostname}`]) {
+        document.cookie = `${name}=; max-age=0; path=/${domain}`;
+      }
+    });
+  }
+
+  // Pojavljivanje: klizi gore i postaje vidljiv; nestajanje: klizi dole i bledi
+  let hideTimer: number | undefined;
+
+  function showBanner() {
+    clearTimeout(hideTimer);
+    banner.classList.remove("hidden");
+    // Dva frejma: pregledač prvo iscrta početni položaj, pa tek onda pokreće prelaz
+    requestAnimationFrame(() =>
+      requestAnimationFrame(() => banner.classList.remove("translate-y-6", "opacity-0"))
+    );
+  }
+
+  function hideBanner() {
+    banner.classList.add("translate-y-6", "opacity-0");
+    const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    hideTimer = window.setTimeout(() => banner.classList.add("hidden"), reduceMotion ? 0 : 300);
+  }
+
   const consent = readConsent();
+  if (consent === "denied") deleteAnalyticsCookies();
   if (consent === "granted") loadAnalytics();
-  else if (consent !== "denied" && !wasDismissed()) banner.classList.remove("hidden");
+  else if (consent !== "denied" && !wasDismissed()) showBanner();
 
   banner.querySelectorAll<HTMLButtonElement>("[data-consent]").forEach((button) =>
     button.addEventListener("click", () => {
@@ -109,10 +184,14 @@ import { SITE } from "../config/site";
       try {
         localStorage.setItem(KEY, choice);
       } catch {}
-      banner.classList.add("hidden");
-      if (choice === "granted") loadAnalytics();
-      // Povlačenje saglasnosti: učitani Analytics se gasi tek novim učitavanjem stranice
-      else if (wasLoaded) location.reload();
+      hideBanner();
+      if (choice === "granted") {
+        loadAnalytics();
+      } else {
+        deleteAnalyticsCookies();
+        // Povlačenje saglasnosti: učitani Analytics se gasi tek novim učitavanjem stranice
+        if (wasLoaded) location.reload();
+      }
     })
   );
 
@@ -120,10 +199,10 @@ import { SITE } from "../config/site";
     try {
       sessionStorage.setItem(KEY, "dismissed");
     } catch {}
-    banner.classList.add("hidden");
+    hideBanner();
   });
 
-  document.getElementById("cookie-settings")?.addEventListener("click", () => banner.classList.remove("hidden"));
+  document.getElementById("cookie-settings")?.addEventListener("click", () => showBanner());
 
   document.addEventListener("click", (event) => {
     const link = (event.target as Element).closest?.('a[href^="tel:"]');
