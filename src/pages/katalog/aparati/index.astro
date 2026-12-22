@@ -2,7 +2,6 @@
 import { getCollection } from "astro:content";
 import Breadcrumbs from "@components/Breadcrumbs.astro";
 import Container from "@components/Container.astro";
-import Faq from "@components/Faq.astro";
 import RootLayout from "@layouts/RootLayout.astro";
 import CatalogHeader from "@components/pages/catalog/CatalogHeader.astro";
 import Dispensers from "@components/pages/catalog/Dispensers.astro";
@@ -10,33 +9,6 @@ import CallToAction from "@components/CallToAction.astro";
 import WaveIntersection from "@components/pages/root/intersection/WaveIntersection.astro";
 
 const dispensers = await getCollection("dispensers");
-
-const faqs = [
-  {
-    question: "Koja je razlika između kompresorskog i termoelektričnog aparata?",
-    answer:
-      "Kompresorski aparat hladi vodu na 5-8 °C i daje 2 litra hladne vode na sat, pa je bolji za veću potrošnju. Termoelektrični hladi na 12-13 °C i daje 0.8 litara na sat, ali je manji, lakši i povoljniji.",
-  },
-  {
-    question: "Koji aparat da izaberem za kancelariju?",
-    answer:
-      "Za manju kancelariju dovoljan je stoni Harmony White. Ako aparat koristi više ljudi, preporučujemo samostojeći Glacier White ili Glacier Silver, jer brže hlade i daju više hladne vode.",
-  },
-  {
-    question: "Da li aparat može da se iznajmi?",
-    answer:
-      "Da, uz kupovinu vode od nas: najmanje 3 balona mesečno za termoelektrični i 4 za kompresorski aparat. Održavanje je naše, a aparat možete i da kupite kad god poželite.",
-  },
-  { question: "Da li aparate šaljete van Zrenjanina?", answer: "Da, aparate šaljemo širom Srbije." },
-  {
-    question: "Da li aparat mora da se priključi na vodovod?",
-    answer: "Ne. Aparat koristi balon od 18.9 litara i potrebna mu je samo utičnica.",
-  },
-  {
-    question: "Koliko često aparat treba čistiti?",
-    answer: "Preporučujemo sanitaciju na svakih 6 do 12 meseci, u zavisnosti od vode koju koristite.",
-  },
-];
 ---
 
 <RootLayout
@@ -75,9 +47,6 @@ const faqs = [
           >, a stari aparat možemo i da <a class="underline underline-offset-4" href="/usluge/otkup-aparata-za-vodu/">otkupimo</a>.
         </p>
       </div>
-    </div>
-    <div class="mt-14">
-      <Faq faqs={faqs} />
     </div>
   </Container>
   <WaveIntersection />

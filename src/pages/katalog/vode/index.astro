@@ -2,7 +2,6 @@
 import { getCollection } from "astro:content";
 import Breadcrumbs from "@components/Breadcrumbs.astro";
 import Container from "@components/Container.astro";
-import Faq from "@components/Faq.astro";
 import RootLayout from "@layouts/RootLayout.astro";
 import CatalogHeader from "@components/pages/catalog/CatalogHeader.astro";
 import Waters from "@components/pages/catalog/Waters.astro";
@@ -10,19 +9,6 @@ import CallToAction from "@components/CallToAction.astro";
 import WaveIntersection from "@components/pages/root/intersection/WaveIntersection.astro";
 
 const waters = await getCollection("waters");
-
-const faqs = [
-  {
-    question: "Da li balon odgovara mom aparatu?",
-    answer: "Voda je u balonu od 18.9 litara, koji odgovara svim aparatima iz naše ponude. Ako imate drugi aparat i niste sigurni, pozovite nas pre porudžbine.",
-  },
-  {
-    question: "Po čemu se razlikuju Golijska Ledena i Kremanska voda?",
-    answer: "Pre svega po pH vrednosti i mineralima. Golijska Ledena ima pH 7.45 i nizak sadržaj natrijuma, a Kremanska je visoko alkalna, sa pH 9.2+ i više magnezijuma.",
-  },
-  { question: "Gde dostavljate vodu?", answer: "U Zrenjaninu svakog dana, a u okolnim mestima po dogovoru." },
-  { question: "Koja je cena balona vode?", answer: "Pozovite nas ili pošaljite poruku sa adresom i brojem balona, i poslaćemo vam ponudu." },
-];
 ---
 
 <RootLayout
@@ -44,9 +30,6 @@ const faqs = [
       <p class="mt-3 text-secondary/80">
         Pogledajte <a class="underline underline-offset-4" href="/katalog/aparati/">aparate za vodu</a> sa hlađenjem i grejanjem, od 7.700 rsd.
       </p>
-    </div>
-    <div class="mt-14">
-      <Faq faqs={faqs} />
     </div>
   </Container>
   <WaveIntersection />
